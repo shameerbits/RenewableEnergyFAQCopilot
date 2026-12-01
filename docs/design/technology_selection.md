@@ -17,7 +17,7 @@ The technology stack is selected based on implementation simplicity, modularity,
 | Orchestration | Custom Conversation Controller | Decisions (input check, evidence threshold, fallbacks, memory writes) are explicit, owned by the team and unit-testable | LangChain chains or agents, LangGraph | More code to write than a ready-made chain |
 | LLM integration | LangChain components: `ChatGroq`, `ChatPromptTemplate`, text splitter | Tested integrations without handing control flow to a framework | Groq Python SDK directly; full LangChain chains | Extra dependency; LangChain versions change often, so versions are pinned |
 | LLM | Groq, `llama-3.1-8b-instant` | Very fast hosted inference; free tier; an 8B model is enough to rephrase supplied passages | `llama-3.3-70b-versatile` on Groq (better reasoning, slower, lower limits); OpenAI; local model via Ollama | Needs internet; free-tier rate limits; Groq may retire models, so the model name is configurable |
-| Embeddings | Sentence Transformers `all-MiniLM-L6-v2` | Runs locally on CPU; free; small (about 90 MB); fast; widely used baseline | `all-mpnet-base-v2` (more accurate, slower); hosted embedding APIs | Reads at most 256 word pieces per text, so chunks are kept to about 800 characters; English only |
+| Embeddings | Sentence Transformers `all-MiniLM-L6-v2` | Runs locally on CPU; free; small (about 90 MB); fast; widely used baseline | `all-mpnet-base-v2` (more accurate, slower); hosted embedding APIs | Reads at most 256 word pieces per text, so chunks are kept to 150 words; English only |
 | Vector database | ChromaDB (persistent, cosine) | Stores text, vectors and metadata together; returns distance scores for the evidence threshold; Python-native | FAISS (no metadata store); pgvector (needs a database server) | Not designed for very large collections; adequate for a few thousand chunks |
 | PDF extraction | PyMuPDF | Fast, accurate page-by-page extraction, so page numbers can be cited | pypdf | AGPL licence; acceptable for an academic, non-distributed project |
 | Conversation memory | Custom Memory Manager + Streamlit session state | Transparent and testable; no database needed for one session | LangChain memory classes; SQLite | Memory lost when the session ends |
@@ -60,7 +60,7 @@ LangChain is used as a component library, not as the orchestrator. The workflow 
 
 - `ChatGroq` (`langchain-groq`) to call the Groq model.
 - `ChatPromptTemplate` to build the system and user messages.
-- `RecursiveCharacterTextSplitter` (`langchain-text-splitters`) to chunk documents.
+- Documents are chunked with a small word-window chunker in `src/ingestion/chunker.py` (no library needed).
 
 **Not used:**
 

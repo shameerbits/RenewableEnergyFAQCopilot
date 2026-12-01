@@ -33,9 +33,9 @@ The system consists of two major workflows:
 
 The ingestion workflow prepares educational documents for retrieval. It is run with `python ingest_documents.py`.
 
-1. Public educational PDFs on solar and wind energy are placed in `data/raw/` and listed in `data/sources.md`.
+1. Public educational PDFs on solar and wind energy are placed in `data/raw/<topic>/` and listed in `data/source_register.csv`.
 2. PyMuPDF extracts text from each page.
-3. Extracted text is cleaned and split into chunks of about 800 characters with 120 characters of overlap.
+3. Extracted text is cleaned and split into chunks of 150 words with 30 words of overlap (`src/ingestion/`, output `data/processed/chunks.jsonl`).
 4. Hugging Face Sentence Transformers (all-MiniLM-L6-v2) generates an embedding for each chunk.
 5. ChromaDB stores the embeddings, chunk text and source metadata (file, title, publisher, page) in a persistent collection.
 

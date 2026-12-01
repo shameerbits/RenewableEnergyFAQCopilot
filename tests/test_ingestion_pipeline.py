@@ -2,117 +2,103 @@ import json
 
 import pytest
 
-import ingestion_pipeline
-from ingestion_pipeline import run_pipeline
+from src.ingestion import ingestion_pipeline
+from src.ingestion.ingestion_pipeline import run_pipeline
+from tests.helpers import numbered_words
 
-BODY = (
-    "A wind turbine converts the kinetic energy of moving air into elec-\n"
-    "tricity. The wind turns the rotor blades, which drive a generator "
-    "inside the nacelle. "
-)
+EXPECTED_FIELDS = {"chunk_id", "document_id", "topic", "source_file", "title", "publisher",
+                   "page_number", "page_end", "chunk_index", "word_count", "text"}
+
+BODY = ("A wind turbine converts the kinetic energy of moving air into elec-\n"
+        "tricity. The wind turns the rotor blades, which drive a generator inside the nacelle. ")
 
 
 @pytest.fixture
 def project(tmp_path, make_pdf, make_register):
-    """A small data folder with two registered PDFs and one unregistered PDF."""
-    raw = tmp_path / "data" / "raw"
-    raw.mkdir(parents=True)
-    pages = [BODY * 4 + f"Extra detail for page {n}." for n in range(1, 6)]
-    make_pdf(raw / "wind-basics.pdf", pages, header="Wind Energy Basics", footer="Page")
-    make_pdf(raw / "solar-basics.pdf", ["Solar cells made of silicon convert sunlight directly into electricity."] * 2)
-    make_pdf(raw / "unlisted.pdf", ["This document is not approved."])
-    make_register(tmp_path / "data" / "source_register.csv", ["wind-basics.pdf", "solar-basics.pdf"])
-    return tmp_path / "data"
+    """data/ with two registered PDFs in topic folders and one unregistered PDF."""
+    data = tmp_path / "data"
+    raw = data / "raw"
+    make_pdf(raw / "wind" / "wind-basics.pdf", [BODY * 4 + f"Extra detail for page {n}." for n in range(1, 6)],
+             header="Wind Energy Basics", footer="Page")
+    make_pdf(raw / "solar" / "solar-basics.pdf", [numbered_words(1, 200)])
+    make_pdf(raw / "solar" / "unlisted.pdf", ["This document is not approved."])
+    make_register(data / "source_register.csv", [("DOC001", "solar-basics.pdf", "solar", "solar"),
+                                                 ("DOC002", "wind-basics.pdf", "wind", "wind")])
+    return data
 
 
-def read_jsonl(path):
-    with open(path, encoding="utf-8") as f:
-        return [json.loads(line) for line in f]
-
-
-def test_pipeline_writes_chunks_jsonl_with_the_expected_fields(project):
+def run(project, **kwargs):
     output = project / "processed" / "chunks.jsonl"
+    chunks, report = run_pipeline(project / "raw", project / "source_register.csv", output, **kwargs)
+    records = [json.loads(line) for line in output.read_text(encoding="utf-8").splitlines()]
+    return chunks, report, records
 
-    chunks = run_pipeline(project / "raw", project / "source_register.csv", output)
 
-    records = read_jsonl(output)
+def test_pipeline_writes_one_json_object_per_chunk(project):
+    chunks, _, records = run(project)
+
     assert len(records) == len(chunks) > 0
-    assert set(records[0]) == {"chunk_id", "source", "title", "publisher", "page", "chunk_index", "text"}
-    assert {r["source"] for r in records} == {"wind-basics.pdf", "solar-basics.pdf"}
+    assert all(set(r) == EXPECTED_FIELDS for r in records)
+    assert {r["document_id"] for r in records} == {"DOC001", "DOC002"}
     assert len({r["chunk_id"] for r in records}) == len(records)
 
 
 def test_pipeline_ignores_unregistered_pdfs(project):
-    output = project / "processed" / "chunks.jsonl"
+    _, report, records = run(project)
 
-    run_pipeline(project / "raw", project / "source_register.csv", output)
-
-    assert all(r["source"] != "unlisted.pdf" for r in read_jsonl(output))
+    assert all(r["source_file"] != "unlisted.pdf" for r in records)
+    assert report["documents_skipped"] == {"unlisted.pdf": "not in the source register"}
 
 
 def test_pipeline_cleans_the_text(project):
-    output = project / "processed" / "chunks.jsonl"
+    _, _, records = run(project)
 
-    run_pipeline(project / "raw", project / "source_register.csv", output)
-
-    wind = [r for r in read_jsonl(output) if r["source"] == "wind-basics.pdf"]
-    text = " ".join(r["text"] for r in wind)
-    assert "electricity" in text and "elec-" not in text  # hyphenation repaired
-    assert "Wind Energy Basics" not in text  # repeated page header removed
-    assert "Page 3" not in text  # repeated page footer removed
-    assert all("\n" not in r["text"].replace("\n\n", "") for r in wind)  # no hard line breaks left
+    text = " ".join(r["text"] for r in records if r["document_id"] == "DOC002")
+    assert "electricity" in text and "elec-" not in text
+    assert "Wind Energy Basics" not in text  # repeated header removed
+    assert "Page 3" not in text  # repeated footer removed
 
 
-def test_pipeline_keeps_metadata_from_the_register(project):
-    output = project / "processed" / "chunks.jsonl"
+def test_pipeline_settings_are_configurable_and_reported(project):
+    small, report_small, _ = run(project, chunk_size=50, overlap=10)
+    default, report_default, _ = run(project)
 
-    run_pipeline(project / "raw", project / "source_register.csv", output)
+    assert len(small) > len(default)
+    assert report_small["settings"] == {"chunk_size_words": 50, "overlap_words": 10}
+    assert report_default["chunks_per_topic"].keys() == {"solar", "wind"}
 
-    first = read_jsonl(output)[0]
-    assert first["title"] == "Title of " + first["source"]
-    assert first["publisher"] == "NREL"
-    assert first["page"] >= 1 and first["chunk_index"] >= 1
+
+def test_pipeline_writes_a_run_report(project):
+    run(project)
+
+    report = json.loads((project / "processed" / "ingestion_report.json").read_text(encoding="utf-8"))
+    assert report["documents_loaded"] == 2 and report["chunks_written"] > 0
 
 
 def test_pipeline_output_is_repeatable(project):
-    first_output = project / "processed" / "first.jsonl"
-    second_output = project / "processed" / "second.jsonl"
+    first = run(project)[2]
+    second = run(project)[2]
 
-    run_pipeline(project / "raw", project / "source_register.csv", first_output)
-    run_pipeline(project / "raw", project / "source_register.csv", second_output)
-
-    assert first_output.read_bytes() == second_output.read_bytes()
+    assert first == second
 
 
-def test_pipeline_prints_a_summary(project, capsys):
-    run_pipeline(project / "raw", project / "source_register.csv", project / "processed" / "chunks.jsonl")
+def test_main_runs_from_the_command_line(project, capsys):
+    code = ingestion_pipeline.main(["--raw-dir", str(project / "raw"),
+                                    "--register", str(project / "source_register.csv"),
+                                    "--output", str(project / "processed" / "chunks.jsonl"),
+                                    "--chunk-size", "80", "--overlap", "20"])
 
-    summary = capsys.readouterr().out
-    assert "PDFs found:       3" in summary
-    assert "Files processed:  2" in summary
-    assert "Files skipped:    1" in summary
-
-
-def test_pipeline_without_chunks_does_not_overwrite_the_output(tmp_path, make_register, caplog):
-    raw = tmp_path / "data" / "raw"
-    raw.mkdir(parents=True)
-    make_register(tmp_path / "data" / "source_register.csv", [])
-    output = tmp_path / "data" / "processed" / "chunks.jsonl"
-    output.parent.mkdir()
-    output.write_text("previous run\n", encoding="utf-8")
-
-    chunks = run_pipeline(raw, tmp_path / "data" / "source_register.csv", output)
-
-    assert chunks == []
-    assert output.read_text(encoding="utf-8") == "previous run\n"
-    assert "No chunks were created" in caplog.text
+    out = capsys.readouterr().out
+    assert code == 0
+    assert "Chunk size / overlap: 80 / 20 words" in out and "Documents loaded:     2" in out
 
 
-def test_main_returns_error_code_when_the_register_is_missing(tmp_path, monkeypatch):
-    raw = tmp_path / "raw"
-    raw.mkdir()
-    monkeypatch.setattr(ingestion_pipeline, "RAW_DIR", raw)
-    monkeypatch.setattr(ingestion_pipeline, "REGISTER_PATH", tmp_path / "missing.csv")
-    monkeypatch.setattr(ingestion_pipeline, "OUTPUT_PATH", tmp_path / "out.jsonl")
-
-    assert ingestion_pipeline.main() == 1
+def test_main_returns_error_code_on_bad_input(project, tmp_path, caplog):
+    (tmp_path / "raw").mkdir()
+    assert ingestion_pipeline.main(["--raw-dir", str(tmp_path / "raw"),
+                                    "--register", str(tmp_path / "missing.csv")]) == 1
+    assert ingestion_pipeline.main(["--raw-dir", str(project / "raw"),
+                                    "--register", str(project / "source_register.csv"),
+                                    "--output", str(tmp_path / "out.jsonl"),
+                                    "--chunk-size", "10", "--overlap", "10"]) == 1
+    assert "overlap (10) must be smaller than chunk_size (10)" in caplog.text

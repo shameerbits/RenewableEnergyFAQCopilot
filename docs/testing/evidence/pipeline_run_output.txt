@@ -1,0 +1,19 @@
+# Command: python -m src.ingestion.ingestion_pipeline   (01-Dec-2026 22:59 local)
+Ingestion summary
+  Chunk size / overlap: 150 / 30 words
+  Documents loaded:     15
+  Documents skipped:    0
+  Pages with text:      787
+  Chunks written:       2759
+    - batteries: 504
+    - energy_efficiency: 137
+    - environmental_impact: 10
+    - grid_net_metering: 131
+    - renewable_basics: 1183
+    - solar: 276
+    - solar_costs: 43
+    - solar_installation: 49
+    - solar_maintenance: 160
+    - wind: 266
+  Output file:          data/processed/chunks.jsonl
+exit code: 0

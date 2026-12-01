@@ -1,0 +1,20 @@
+# Command: python -m pytest -v tests/test_ing_cases.py   (01-Dec-2026 22:57 local, Python 3.10.0, PyMuPDF 1.28.2)
+============================= test session starts =============================
+platform win32 -- Python 3.10.0, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\hp\AppData\Local\Programs\Python\Python310\python.exe
+rootdir: D:\RenewableEnergyFAQCopilot
+configfile: pytest.ini
+plugins: anyio-4.11.0, dash-4.0.0, Faker-40.8.0, hydra-core-1.0.7, langsmith-0.9.7
+collecting ... collected 10 items
+
+tests/test_ing_cases.py::test_ING01_valid_pdf_text_is_extracted PASSED   [ 10%]
+tests/test_ing_cases.py::test_ING02_multi_page_pdf_keeps_page_numbers PASSED [ 20%]
+tests/test_ing_cases.py::test_ING03_excessive_whitespace_is_cleaned PASSED [ 30%]
+tests/test_ing_cases.py::test_ING03_whitespace_in_a_real_pdf_is_cleaned PASSED [ 40%]
+tests/test_ing_cases.py::test_ING04_long_document_gives_multiple_chunks PASSED [ 50%]
+tests/test_ing_cases.py::test_ING05_adjacent_chunks_share_exactly_the_overlap[150-30] PASSED [ 60%]
+tests/test_ing_cases.py::test_ING05_adjacent_chunks_share_exactly_the_overlap[500-100] PASSED [ 70%]
+tests/test_ing_cases.py::test_ING05_adjacent_chunks_share_exactly_the_overlap[50-0] PASSED [ 80%]
+tests/test_ing_cases.py::test_ING06_unreadable_pdf_is_skipped_and_others_continue PASSED [ 90%]
+tests/test_ing_cases.py::test_ING07_empty_pdf_and_empty_text_are_rejected PASSED [100%]
+
+============================= 10 passed in 0.81s ==============================
