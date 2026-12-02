@@ -1,7 +1,7 @@
 """Download the source PDFs listed in data/source_register.csv into data/raw/<folder>/.
 
-The raw PDFs are not committed to Git. Run this once after cloning to rebuild
-the raw document folders:
+The raw PDFs are committed to Git; use this to re-download missing files or
+to check that the source URLs still work:
 
     python scripts/download_sources.py            # skip files that already exist
     python scripts/download_sources.py --force    # download everything again
