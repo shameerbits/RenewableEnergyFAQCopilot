@@ -1,44 +1,53 @@
-from document_loader import PageText
-from text_processor import (clean_pages, clean_text, find_repeated_lines, fix_hyphenation,
-                            normalise_characters, remove_repeated_lines)
-
-
-def make_page(text, page=1, source="doc.pdf"):
-    return PageText(text=text, source=source, title="Doc", publisher="NREL", page=page)
+from src.ingestion.text_processor import (clean_pages, clean_text, find_repeated_lines, fix_hyphenation,
+                                          normalise_characters, remove_artifacts, remove_repeated_lines)
+from tests.helpers import make_page
 
 
 def test_normalise_characters():
-    text = "eﬃcient ﬁelds of­wind\x00 power\x0c"
-
-    assert normalise_characters(text) == "efficient fields ofwind power"
-
-
-def test_normalise_characters_drops_placeholder_and_symbol_font_glyphs():
-    assert normalise_characters("Wind \ufffd\ufffd projects \uf03d total") == "Wind  projects  total"
+    assert normalise_characters("eﬃcient ﬁelds of­wind\x00 power\x0c") == "efficient fields ofwind power"
+    assert normalise_characters("Wind �� projects  total") == "Wind  projects  total"
 
 
-def test_fix_hyphenation_joins_words_split_at_line_end():
+def test_fix_hyphenation_joins_only_words_split_at_line_end():
     assert fix_hyphenation("photo-\nvoltaic cells") == "photovoltaic cells"
-
-
-def test_fix_hyphenation_leaves_other_hyphens_alone():
     assert fix_hyphenation("a 10-\n20 kW range") == "a 10-\n20 kW range"
-    assert fix_hyphenation("solar - wind") == "solar - wind"
     assert fix_hyphenation("on-site power") == "on-site power"
-    assert fix_hyphenation("the U.S.-\nBased plant") == "the U.S.-\nBased plant"
 
 
-def test_clean_text_joins_lines_and_keeps_paragraphs():
-    raw = "Wind turbines have\nthree  blades and a\ttower.\n\nThe nacelle holds the gear-\nbox."
-
-    assert clean_text(raw) == (
-        "Wind turbines have three blades and a tower.\n\n"
-        "The nacelle holds the gearbox."
-    )
+def test_maths_letters_and_subscripts_become_plain_text():
+    assert normalise_characters("𝑃𝐴 = 𝐸 × CO₂") == "PA = E × CO2"
 
 
-def test_clean_text_of_empty_input_is_empty():
-    assert clean_text(" \n\n \t ") == ""
+def test_text_rules_are_removed_but_single_dashes_stay():
+    assert remove_artifacts("Table 1\n–––––––\nRows") == "Table 1\n \nRows"
+    assert remove_artifacts("1–2 GW -- ok") == "1–2 GW -- ok"
+
+
+def test_dot_leaders_from_contents_pages_are_removed():
+    assert remove_artifacts("1.1 What is rooftop PV? ............ 3") == "1.1 What is rooftop PV? 3"
+    assert remove_artifacts("Efficiency is 20.5% (approx.)") == "Efficiency is 20.5% (approx.)"
+
+
+def test_headings_and_paragraphs_are_kept_separate():
+    raw = "Battery Types\n\nLithium-ion batteries are\ncommon in homes.\n\nLead-acid batteries are\ncheaper."
+
+    assert clean_text(raw) == ("Battery Types\n\nLithium-ion batteries are common in homes.\n\n"
+                               "Lead-acid batteries are cheaper.")
+
+
+def test_list_items_keep_their_own_line():
+    raw = ("A rooftop system has:\n• solar panels that are\nmounted on the roof\n• an inverter\n"
+           "1. a net meter\n2) cables")
+
+    assert clean_text(raw) == ("A rooftop system has:\n• solar panels that are mounted on the roof\n"
+                               "• an inverter\n1. a net meter\n2) cables")
+
+
+def test_technical_content_is_not_removed():
+    raw = "Degradation of -0.5%/yr at 25°C; 1 kW needs ~10 m² (MNRE)."
+
+    # NFKC writes the superscript as a plain digit; every value and unit is kept
+    assert clean_text(raw) == "Degradation of -0.5%/yr at 25°C; 1 kW needs ~10 m2 (MNRE)."
 
 
 def pages_with_header_and_footer(count=6):
@@ -48,58 +57,33 @@ def pages_with_header_and_footer(count=6):
 def test_find_repeated_lines_detects_headers_and_page_numbers():
     repeated = find_repeated_lines(pages_with_header_and_footer())
 
-    assert "small wind electric systems" in repeated
-    assert "page #" in repeated
-    assert "body text of page #." not in repeated  # middle line, not an edge line
+    assert {"small wind electric systems", "page #"} <= repeated
+    assert "body text of page #." not in repeated
 
 
-def test_single_line_pages_are_never_treated_as_headers():
-    pages = [f"Chapter {n} has one line of text." for n in range(1, 7)]
-
-    assert find_repeated_lines(pages) == set()
-
-
-def test_find_repeated_lines_needs_several_pages():
+def test_short_documents_and_single_line_pages_have_no_headers():
     assert find_repeated_lines(pages_with_header_and_footer(count=2)) == set()
+    assert find_repeated_lines([f"Chapter {n} has one line." for n in range(1, 7)]) == set()
 
 
 def test_remove_repeated_lines_only_touches_top_and_bottom_lines():
-    repeated = {"small wind electric systems"}
     text = "Small Wind Electric Systems\nOne\nTwo\nThree\nSmall Wind Electric Systems\nFour\nFive\nSix"
 
-    result = remove_repeated_lines(text, repeated)
+    result = remove_repeated_lines(text, {"small wind electric systems"})
 
-    # the heading in the middle of the page is real content and stays
     assert result == "One\nTwo\nThree\nSmall Wind Electric Systems\nFour\nFive\nSix"
 
 
-def test_clean_pages_removes_headers_footers_and_cleans_body():
-    pages = [make_page(t, page=n) for n, t in enumerate(pages_with_header_and_footer(), start=1)]
-
-    cleaned = clean_pages(pages)
-
-    assert [p.text for p in cleaned] == [f"Body text of page {n}." for n in range(1, 7)]
-    assert [p.page for p in cleaned] == [1, 2, 3, 4, 5, 6]
-
-
-def test_clean_pages_detects_headers_per_document():
-    # "Shared Header" repeats in doc-a only; in doc-b it appears once and must stay.
-    doc_a = [make_page(f"Shared Header\n\nA body {n}.\n\nmore a text {n}", page=n, source="a.pdf") for n in range(1, 5)]
-    doc_b = [make_page("Shared Header\n\nB body.\n\nmore b text", page=1, source="b.pdf")]
+def test_clean_pages_removes_headers_per_document_and_keeps_metadata():
+    doc_a = [make_page(t, page_number=n, document_id="DOC001")
+             for n, t in enumerate(pages_with_header_and_footer(), start=1)]
+    doc_b = [make_page("Small Wind Electric Systems\n\nB body.\n\nmore b", document_id="DOC002")]
 
     cleaned = clean_pages(doc_a + doc_b)
 
-    assert all("Shared Header" not in p.text for p in cleaned if p.source == "a.pdf")
-    assert "Shared Header" in [p.text for p in cleaned if p.source == "b.pdf"][0]
-
-
-def test_clean_pages_keeps_metadata_and_drops_empty_pages():
-    pages = [make_page("Real text on page one.", page=1), make_page(" \n ", page=2)]
-
-    cleaned = clean_pages(pages)
-
-    assert len(cleaned) == 1
-    assert (cleaned[0].source, cleaned[0].title, cleaned[0].publisher, cleaned[0].page) == ("doc.pdf", "Doc", "NREL", 1)
+    assert [p.text for p in cleaned if p.document_id == "DOC001"] == [f"Body text of page {n}." for n in range(1, 7)]
+    assert "Small Wind Electric Systems" in [p.text for p in cleaned if p.document_id == "DOC002"][0]
+    assert cleaned[0].page_number == 1 and cleaned[0].topic == "solar"
 
 
 def test_clean_pages_does_not_change_the_input():

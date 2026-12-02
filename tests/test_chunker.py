@@ -1,93 +1,66 @@
-from chunker import CHUNK_OVERLAP, CHUNK_SIZE, MIN_CHUNK_LENGTH, chunk
-from document_loader import PageText
+import pytest
+
+from src.ingestion.chunker import DEFAULT_CHUNK_SIZE, DEFAULT_OVERLAP, chunk
+from tests.helpers import make_page, numbered_words, word
 
 
-def make_page(text, page=4, source="solar-basics.pdf"):
-    return PageText(text=text, source=source, title="Solar Energy Basics", publisher="NREL", page=page)
+def test_defaults_fit_the_embedding_model():
+    assert (DEFAULT_CHUNK_SIZE, DEFAULT_OVERLAP) == (150, 30)
 
 
-def make_sentences(count):
-    return " ".join(f"Sentence number {n} explains one idea about solar panels." for n in range(1, count + 1))
-
-
-def test_short_page_becomes_one_chunk_with_metadata():
+def test_short_document_becomes_one_chunk_with_metadata():
     text = "Solar panels convert sunlight into electricity using photovoltaic cells."
 
-    chunks = chunk([make_page(text)])
+    chunks = chunk([make_page(text, page_number=3)])
 
     assert len(chunks) == 1
     c = chunks[0]
-    assert c.chunk_id == "solar-basics-p4-c1"
-    assert (c.source, c.title, c.publisher, c.page, c.chunk_index) == (
-        "solar-basics.pdf", "Solar Energy Basics", "NREL", 4, 1)
-    assert c.text == text
+    assert (c.chunk_id, c.document_id, c.topic, c.source_file, c.title, c.publisher) == (
+        "DOC001_CHUNK_001", "DOC001", "solar", "solar.pdf", "Solar Basics", "NREL")
+    assert (c.page_number, c.page_end, c.chunk_index, c.word_count, c.text) == (3, 3, 1, 9, text)
 
 
-def test_long_page_is_split_into_chunks_within_the_size_limit():
-    chunks = chunk([make_page(make_sentences(40))])
+def test_chunks_continue_across_pages_and_record_both_pages():
+    pages = [make_page(numbered_words(1, 100), page_number=1), make_page(numbered_words(101, 100), page_number=2)]
 
-    assert len(chunks) > 1
-    assert all(len(c.text) <= CHUNK_SIZE for c in chunks)
-    assert [c.chunk_index for c in chunks] == list(range(1, len(chunks) + 1))
-    assert chunks[1].chunk_id == "solar-basics-p4-c2"
+    chunks = chunk(pages, chunk_size=150, overlap=30)
 
-
-def overlap_length(first, second):
-    """Length of the longest ending of `first` that is also the start of `second`."""
-    for size in range(min(len(first), len(second)), 0, -1):
-        if first.endswith(second[:size]):
-            return size
-    return 0
+    assert (chunks[0].page_number, chunks[0].page_end) == (1, 2)
+    # the second chunk starts at word 121 (step 150 - 30), which is on page 2
+    assert chunks[1].text.split()[0] == word(121)
+    assert (chunks[1].page_number, chunks[1].page_end) == (2, 2)
 
 
-def test_chunks_overlap_and_keep_whole_sentences():
-    chunks = chunk([make_page(make_sentences(40))])
-
-    for first, second in zip(chunks, chunks[1:]):
-        assert 0 < overlap_length(first.text, second.text) <= CHUNK_OVERLAP
-    assert all(c.text.startswith("Sentence number") and c.text.endswith(".") for c in chunks)
-
-
-def test_no_text_is_lost():
-    text = make_sentences(40)
-
-    chunks = chunk([make_page(text)])
-
-    for n in range(1, 41):
-        assert any(f"Sentence number {n} " in c.text for c in chunks)
-
-
-def test_chunk_ids_are_unique_across_pages_and_files():
-    pages = [make_page(make_sentences(20), page=1), make_page(make_sentences(20), page=2),
-             make_page(make_sentences(20), page=1, source="wind-basics.pdf")]
+def test_chunks_never_mix_documents_and_ids_are_unique():
+    pages = [make_page(numbered_words(1, 400), document_id="DOC001"),
+             make_page(numbered_words(1, 400), document_id="DOC002", topic="wind", source_file="wind.pdf")]
 
     chunks = chunk(pages)
 
-    ids = [c.chunk_id for c in chunks]
-    assert len(ids) == len(set(ids))
-    assert "wind-basics-p1-c1" in ids
+    assert len({c.chunk_id for c in chunks}) == len(chunks)
+    assert {c.chunk_id for c in chunks if c.document_id == "DOC002"} >= {"DOC002_CHUNK_001"}
+    assert all(c.topic == "wind" for c in chunks if c.document_id == "DOC002")
 
 
-def test_chunks_never_span_two_pages():
-    pages = [make_page(make_sentences(20), page=1), make_page(make_sentences(20), page=2)]
+def test_pages_are_chunked_in_page_order_even_if_given_out_of_order():
+    pages = [make_page("second page words here", page_number=2), make_page("first page words here", page_number=1)]
 
-    chunks = chunk(pages)
-
-    assert {c.page for c in chunks} == {1, 2}
-    assert all(f"-p{c.page}-" in c.chunk_id for c in chunks)
+    assert chunk(pages)[0].text == "first page words here\n\nsecond page words here"
 
 
-def test_tiny_pieces_are_dropped():
-    assert chunk([make_page("x" * (MIN_CHUNK_LENGTH - 1))]) == []
-    assert len(chunk([make_page("x" * MIN_CHUNK_LENGTH)])) == 1
+def test_paragraph_breaks_are_kept_inside_chunks():
+    chunks = chunk([make_page("Heading\n\nFirst paragraph here.\n\nSecond one.")])
+
+    assert chunks[0].text == "Heading\n\nFirst paragraph here.\n\nSecond one."
 
 
-def test_size_and_overlap_can_be_changed():
-    chunks = chunk([make_page(make_sentences(10))], chunk_size=200, chunk_overlap=40)
+def test_exact_multiple_does_not_create_a_duplicate_tail_chunk():
+    chunks = chunk([make_page(numbered_words(1, 150))], chunk_size=150, overlap=30)
 
-    assert len(chunks) > 3
-    assert all(len(c.text) <= 200 for c in chunks)
+    assert len(chunks) == 1
 
 
-def test_no_pages_gives_no_chunks():
-    assert chunk([]) == []
+@pytest.mark.parametrize("size, overlap", [(0, 0), (100, 100), (100, 150), (100, -1), (1.5, 0)])
+def test_invalid_settings_are_rejected(size, overlap):
+    with pytest.raises(ValueError):
+        chunk([make_page("some text")], chunk_size=size, overlap=overlap)

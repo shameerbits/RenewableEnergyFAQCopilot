@@ -232,16 +232,16 @@ All values are initial values held in `config.py`. Values marked "calibrate" wil
 
 | Parameter | Initial value | Reason |
 |---|---|---|
-| Splitter | Recursive character splitter (paragraph, then sentence, then word boundaries) | Keeps sentences and paragraphs together where possible |
-| Chunk size | 800 characters (about 150 words) | all-MiniLM-L6-v2 only reads the first 256 word pieces of a text; longer chunks would be silently cut off |
-| Chunk overlap | 120 characters | A sentence split across two chunks can still be found |
+| Splitter | Sequential word windows over each whole document (may continue across a page break; never mixes documents) | Simple, predictable, and the overlap can be verified exactly |
+| Chunk size | 150 words (`--chunk-size`) | all-MiniLM-L6-v2 only reads the first 256 word pieces (about 180-200 words); longer chunks would be silently cut off. The task brief's 500 words was not used for this reason |
+| Chunk overlap | 30 words (`--overlap`) | A sentence split across two chunks can still be found |
 | Embedding model | `sentence-transformers/all-MiniLM-L6-v2`, 384 dimensions, normalised | See [technology_selection.md](../design/technology_selection.md) |
 | Distance metric | Cosine (`hnsw:space = "cosine"`) | Standard metric for Sentence Transformer embeddings |
 | Top-k | 4 passages | Enough evidence for comparison questions while keeping the prompt small |
 | Evidence threshold | Cosine similarity ≥ 0.35 (Chroma distance ≤ 0.65) — calibrate | Below this, passages are treated as unrelated |
 | Retrieval query | Up to the last 2 user questions + current question, when history exists | Lets follow-ups such as "What are its advantages?" find the right topic |
 | Collection | `renewable_energy_faq`, persisted in `data/chroma/` | Built once; the app only reads it |
-| Source documents | Public educational PDFs (e.g. NREL, U.S. DOE, IRENA) in `data/raw/`, listed in `data/sources.md` | Approved knowledge collection from the project scope |
+| Source documents | Public educational PDFs (e.g. NREL, U.S. DOE, IRENA) in `data/raw/<topic>/`, listed in `data/source_register.csv` | Approved knowledge collection from the project scope |
 
 #### 5.2 Chunk Metadata
 
@@ -249,14 +249,18 @@ Each chunk is stored with:
 
 | Field | Example | Use |
 |---|---|---|
-| `chunk_id` | `solar-basics-p4-c2` | Unique ID: file name, page and chunk number |
-| `source` | `solar-basics.pdf` | Citation |
-| `title` | Solar Energy Basics | Citation display |
-| `publisher` | NREL | Citation display |
-| `page` | 4 | Citation (1-based page number) |
-| `chunk_index` | 2 | Ordering within the page |
+| `chunk_id` | `DOC001_CHUNK_003` | Unique ID: document ID from the source register and chunk number |
+| `document_id` | `DOC001` | Links back to the source register row |
+| `topic` | `solar_maintenance` | Topic from the source register (filtering, evaluation) |
+| `source_file` | `doe_consumer_guide_solar_electricity.pdf` | Citation |
+| `title` | Own Your Power! A Consumer Guide to Solar Electricity for the Home | Citation display |
+| `publisher` | U.S. DOE | Citation display |
+| `page_number` | 4 | Citation: page where the chunk starts (1-based) |
+| `page_end` | 5 | Page where the chunk ends (same as `page_number` unless it crosses a page break) |
+| `chunk_index` | 3 | Ordering within the document |
+| `word_count` | 150 | Diagnostics |
 
-Because `chunk_id` is built from the file, page and position, the ingestion script uses upsert. Running it again updates existing chunks instead of creating duplicates.
+The ingestion output is `data/processed/chunks.jsonl` (one chunk per line with exactly these fields), which the Embedding Service reads. Because `chunk_id` is built from the document ID and position, the ingestion script uses upsert. Running it again updates existing chunks instead of creating duplicates.
 
 #### 5.3 Retrieval Query for Follow-up Questions
 
@@ -283,32 +287,32 @@ The prompt still contains the original question and the full recent history, so 
 
 ### 6. Document Ingestion Components
 
-Ingestion runs offline with `python ingest_documents.py` before the app is started. The app never writes to the collection.
+Ingestion runs offline before the app is started: `python -m src.ingestion.ingestion_pipeline` (load, clean, chunk) writes `data/processed/chunks.jsonl`; embedding and upsert then read that file. Code is in `src/ingestion/`. The app never writes to the collection.
 
 #### 6.1 Document Loader
 
 **Responsibility:**
 
-- Load the PDFs in `data/raw/`.
+- Load the PDFs listed in `data/source_register.csv` from `data/raw/<topic>/`.
 - Extract text page by page using PyMuPDF.
-- Attach `source`, `title`, `publisher` and `page` metadata.
+- Attach `document_id`, `source_file`, `topic`, `title`, `publisher` and `page_number` metadata.
 - Skip and log files that cannot be read, so one bad file does not stop ingestion.
 
 **Interface:**
 
-- `load(directory) -> list[PageText]`.
+- `load_documents(raw_dir, register_path) -> (list[PageText], LoadReport)`.
 
 #### 6.2 Text Processor and Chunker
 
 **Responsibility:**
 
 - Clean extracted text (repeated whitespace, hyphenation at line ends, page headers and footers where detectable).
-- Split pages into chunks using the parameters in Section 5.1.
+- Split each document into chunks using the parameters in Section 5.1.
 - Assign `chunk_id` and `chunk_index`.
 
 **Interface:**
 
-- `chunk(pages) -> list[Chunk]`.
+- `clean_pages(pages) -> list[PageText]` and `chunk(pages, chunk_size, overlap) -> list[Chunk]`.
 
 #### 6.3 Embedding Service
 

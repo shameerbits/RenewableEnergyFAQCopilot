@@ -1,0 +1,41 @@
+{
+  "run_at": "2026-12-01T17:29:25+00:00",
+  "settings": {
+    "chunk_size_words": 150,
+    "overlap_words": 30
+  },
+  "documents_loaded": 15,
+  "documents_skipped": {},
+  "pages_with_text": 787,
+  "chunks_written": 2759,
+  "chunks_per_document": {
+    "DOC001": 32,
+    "DOC002": 244,
+    "DOC003": 21,
+    "DOC004": 28,
+    "DOC005": 43,
+    "DOC006": 149,
+    "DOC007": 11,
+    "DOC008": 131,
+    "DOC009": 437,
+    "DOC010": 67,
+    "DOC011": 258,
+    "DOC012": 8,
+    "DOC013": 1183,
+    "DOC014": 10,
+    "DOC015": 137
+  },
+  "chunks_per_topic": {
+    "batteries": 504,
+    "energy_efficiency": 137,
+    "environmental_impact": 10,
+    "grid_net_metering": 131,
+    "renewable_basics": 1183,
+    "solar": 276,
+    "solar_costs": 43,
+    "solar_installation": 49,
+    "solar_maintenance": 160,
+    "wind": 266
+  },
+  "output_file": "data/processed/chunks.jsonl"
+}

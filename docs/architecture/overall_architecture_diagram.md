@@ -58,7 +58,7 @@ flowchart TD
     subgraph ING["Offline ingestion - run once: python ingest_documents.py (L6)"]
         PDF["Public solar and wind PDFs<br/>data/raw/"]
         LOAD["Document Loader<br/>PyMuPDF, page by page"]
-        CHUNK["Text Processor and Chunker<br/>800 chars, 120 overlap"]
+        CHUNK["Text Processor and Chunker<br/>150 words, 30 overlap"]
         EMB["Embedding Service<br/>all-MiniLM-L6-v2"]
         UPS["Vector Store Manager<br/>upsert chunks + metadata"]
         PDF --> LOAD --> CHUNK --> EMB --> UPS
