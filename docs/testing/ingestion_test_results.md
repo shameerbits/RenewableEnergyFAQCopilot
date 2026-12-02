@@ -6,9 +6,9 @@ Owner: Pallavi | Branch: `feature/document-ingestion` | Run date: 01-Dec-2026
 
 | Deliverable | Location |
 |---|---|
-| 15 validated source PDFs (not committed, see Section 6) | `data/raw/<topic>/` |
+| 15 validated source PDFs (committed) | `data/raw/<topic>/` |
 | Source register | [data/source_register.csv](../../data/source_register.csv) |
-| Download script (rebuilds `data/raw/` from the register) | [scripts/download_sources.py](../../scripts/download_sources.py) |
+| Download script (re-downloads `data/raw/` from the register if needed) | [scripts/download_sources.py](../../scripts/download_sources.py) |
 | Document loader | [src/ingestion/document_loader.py](../../src/ingestion/document_loader.py) |
 | Text processor | [src/ingestion/text_processor.py](../../src/ingestion/text_processor.py) |
 | Chunker | [src/ingestion/chunker.py](../../src/ingestion/chunker.py) |
@@ -21,7 +21,7 @@ Owner: Pallavi | Branch: `feature/document-ingestion` | Run date: 01-Dec-2026
 
 ```
 pip install -r requirements.txt
-python scripts/download_sources.py           # downloads the 15 PDFs listed in the register
+python scripts/download_sources.py           # optional: the PDFs are in Git; this re-downloads missing ones
 python -m src.ingestion.ingestion_pipeline   # writes data/processed/chunks.jsonl
 python -m pytest -v                          # runs all tests
 ```
@@ -81,7 +81,7 @@ Output: [evidence/pipeline_run_output.txt](evidence/pipeline_run_output.txt), sa
 |---|---|---|---|
 | Chunk size / overlap | 500 / 100 words | 150 / 30 words, configurable | The design's embedding model (all-MiniLM-L6-v2) reads only 256 word pieces (~180-200 words). 500-word chunks would be cut to their first ~200 words when embedded. Agreed before implementation |
 | Code location | `src/ingestion/` | `src/ingestion/` | The earlier root-level files were moved here and extended; the old copies and committed `__pycache__` were removed |
-| Raw PDFs in Git | Team decision | Not committed (`data/raw/**/*.pdf` in `.gitignore`); `scripts/download_sources.py` rebuilds them | ~72 MB, would stay in history permanently |
+| Raw PDFs in Git | Team decision | Committed in `data/raw/<topic>/` (15 files, ~61 MB; largest 19.4 MB) | Team chose to keep the originals in the repository as evidence; `scripts/download_sources.py` can still re-download them |
 | Chunking across pages | Not specified | Chunks follow the document text across page breaks; `page_number` is the start page and `page_end` the end page | Avoids tiny fragments at page ends; citations still have a page |
 | Extra folders | solar, wind, batteries, basics, efficiency | Same five folders; costs, maintenance and net-metering documents sit in `solar/` with their own `topic` value | Keeps the brief's folder layout while topic metadata stays precise |
 
