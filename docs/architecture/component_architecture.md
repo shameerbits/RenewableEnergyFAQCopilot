@@ -237,9 +237,9 @@ All values are initial values held in `config.py`. Values marked "calibrate" wil
 | Chunk overlap | 30 words (`--overlap`) | A sentence split across two chunks can still be found |
 | Embedding model | `sentence-transformers/all-MiniLM-L6-v2`, 384 dimensions, normalised | See [technology_selection.md](../design/technology_selection.md) |
 | Distance metric | Cosine (`hnsw:space = "cosine"`) | Standard metric for Sentence Transformer embeddings |
-| Top-k | 4 passages | Enough evidence for comparison questions while keeping the prompt small |
-| Evidence threshold | Cosine similarity ≥ 0.35 (Chroma distance ≤ 0.65) — calibrate | Below this, passages are treated as unrelated |
-| Retrieval query | Up to the last 2 user questions + current question, when history exists | Lets follow-ups such as "What are its advantages?" find the right topic |
+| Top-k | 5 passages | Enough evidence for comparison questions while keeping the prompt small |
+| Evidence threshold | Cosine similarity ≥ 0.45 (Chroma distance ≤ 0.55) | Below this, passages are treated as unrelated |
+| Retrieval query | Follow-ups: LLM rewrite into a standalone question; fallback: up to the last 2 user questions + current question | Lets follow-ups such as "What are its advantages?" find the right topic |
 | Collection | `renewable_energy_faq`, persisted in `data/chroma/` | Built once; the app only reads it |
 | Source documents | Public educational PDFs (e.g. NREL, U.S. DOE, IRENA) in `data/raw/<topic>/`, listed in `data/source_register.csv` | Approved knowledge collection from the project scope |
 
@@ -266,19 +266,17 @@ The ingestion output is `data/processed/chunks.jsonl` (one chunk per line with e
 
 A follow-up such as "What are its advantages?" does not mention its topic, so searching for it alone would return unrelated passages.
 
-When the session has history, the Controller builds the retrieval query from up to the last 2 user questions followed by the current question. For example, the third question "How does it generate electricity?" is searched as "What is solar energy? What are its advantages? How does it generate electricity?". With no history, the current question is used alone.
+When a question is a follow-up, the LLM rewrites it into one standalone search question using the last 2 question–answer pairs. For example, the third question "How does it generate electricity?" is searched as "How does solar energy generate electricity?". A question with no history, or one that names a new topic, is searched as typed and is not rewritten.
 
-Two earlier questions are used rather than one, because a chain of follow-ups ("What are its advantages?" then "How does it generate electricity?") can otherwise lose the original topic. More than two would make the query drift towards older topics.
-
-This needs no extra LLM call and is easy to test. If testing shows that it pulls in the wrong topic after a topic change, an LLM-based rewrite of the follow-up into a standalone question is the planned alternative.
+If the rewrite fails or is not usable, the Controller uses up to the last 2 user questions followed by the current question, going back no further than the last standalone question ("What is solar energy? What are its advantages? How does it generate electricity?"). Two earlier questions are used rather than one, because a chain of follow-ups can otherwise lose the original topic.
 
 The prompt still contains the original question and the full recent history, so the LLM resolves references such as "its" from the conversation.
 
 #### 5.4 Retrieval-to-Answer Path
 
 1. The Retriever embeds the retrieval query with all-MiniLM-L6-v2.
-2. ChromaDB returns the 4 nearest chunks with their cosine distances and metadata.
-3. The Retriever converts each distance to a similarity (1 − distance) and numbers the passages [1]–[4].
+2. ChromaDB returns the 5 nearest chunks with their cosine distances and metadata.
+3. The Retriever converts each distance to a similarity (1 − distance) and numbers the passages [1]–[5].
 4. The Controller checks the evidence threshold. If no passage reaches it, the fixed "not enough information" reply is returned and the LLM is not called.
 5. Otherwise, the Prompt Builder puts the numbered passages, each with its source and page, into the prompt.
 6. The LLM answers using only those passages and cites them as [1], [2] and so on.
@@ -356,7 +354,7 @@ This is the standard order used in all design documents.
 2. Streamlit UI calls the Conversation Controller.
 3. Input Processor cleans and validates the question.
 4. Memory Manager returns the recent history (**state read**).
-5. Controller builds the retrieval query.
+5. Controller builds the retrieval query (LLM rewrite for follow-up questions).
 6. Retriever returns the top-k passages.
 7. Controller checks the evidence threshold; if there is no evidence it uses the fixed reply and skips steps 8–10.
 8. Prompt Builder builds the prompt.

@@ -117,7 +117,7 @@ Orchestrates the question workflow and makes the decisions described in [compone
 
 1. `input_processor.process(text)` → `ProcessedInput`
 2. `memory.get_recent_history(session_id)` → `list[Turn]` (state read)
-3. Builds the retrieval query (up to the last 2 user questions + current question when history exists)
+3. Builds the retrieval query: the question as typed, or for a follow-up an LLM-rewritten standalone question (fallback: up to the last 2 user questions + current question)
 4. `retriever.retrieve(query)` → `RetrievalResult`
 5. If `has_evidence` is false: fixed "not enough information" reply, LLM skipped
 6. `prompt_builder.build(question, history, passages)` → `list[Message]`
@@ -175,10 +175,10 @@ Finds the passages most similar to the retrieval query.
 **Processing:**
 
 1. `embedding_service.embed_query(query)` → query vector.
-2. `vector_store.query(vector, k=4)` → documents, cosine distances and metadata.
+2. `vector_store.query(vector, k=5)` → documents, cosine distances and metadata.
 3. Converts each distance into a similarity score (`1 − distance`).
-4. Numbers the passages [1]–[4] in order of score.
-5. Sets `has_evidence` to true if at least one passage has a score of 0.35 or more.
+4. Numbers the passages [1]–[5] in order of score.
+5. Sets `has_evidence` to true if at least one passage has a score of 0.45 or more.
 
 **Failure behaviour:** raises `RetrievalError` if embedding or the ChromaDB query fails. The Controller converts it into status `error`.
 
@@ -246,11 +246,11 @@ Sends the messages to the Groq-hosted model and returns the result.
 
 | Setting | Initial value | Reason |
 |---|---|---|
-| Model | `llama-3.1-8b-instant` (`GROQ_MODEL`) | Fast and sufficient for short answers grounded in supplied passages; availability will be checked against Groq's model list at implementation time |
+| Model | `qwen/qwen3.8-27b` (`GROQ_MODEL`) | Fast; follows the grounding and citation instructions for short answers grounded in supplied passages |
 | Temperature | 0.2 | Keeps answers close to the passages and repeatable for testing |
 | Max output tokens | 512 | Enough for a 200-word answer; caps cost and latency |
 | Timeout | 30 seconds | Prevents the UI from waiting indefinitely |
-| Retry | 1 retry after 2 seconds on timeout, rate limit (HTTP 429) or server error (5xx) | Recovers from short outages without long delays |
+| Retry | 1 retry on timeout, rate limit (HTTP 429) or server error (5xx): after 2 seconds, or for a rate limit after the wait Groq requests (`retry-after`) if it is 20 seconds or less | Recovers from short outages and free-tier rate limits without long delays |
 | API key | `GROQ_API_KEY` from `.env` | Never stored in code or committed |
 
 **Failure behaviour:** never raises to the Controller. After the retry it returns `LLMResult(ok=False, error=...)`, and the error is logged.

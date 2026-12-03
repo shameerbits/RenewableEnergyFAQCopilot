@@ -49,8 +49,8 @@ The Conversation Controller handles each question in the following order. The de
 2. The Streamlit UI passes the question and the session identifier to the Conversation Controller.
 3. The Input Processor cleans and validates the question. **Decision:** if the input is empty or too long, the user is asked to rephrase and processing stops.
 4. The Memory Manager returns the recent conversation history from Streamlit session state (**conversation state read**).
-5. The Controller builds a retrieval query. For follow-up questions it adds up to the last 2 user questions, so that questions like "What are its advantages?" find the right topic.
-6. The Retriever searches ChromaDB for the 4 most similar passages.
+5. The Controller builds a retrieval query. For follow-up questions the LLM rewrites the question into a standalone search question (falling back to the last 2 user questions + the current question), so that questions like "What are its advantages?" find the right topic.
+6. The Retriever searches ChromaDB for the 5 most similar passages.
 7. **Decision:** if no passage reaches the similarity threshold, the Controller returns a fixed "not enough information" reply and **does not call the LLM**.
 8. The Prompt Builder combines the system instructions, recent history, numbered passages and the question.
 9. The LLM Client sends the prompt to the Groq API. **Decision:** if the call still fails after one retry, a fallback message is returned.
@@ -100,7 +100,7 @@ Planned module files for each component are listed in [component_architecture.md
 | Python | Application development |
 | Streamlit | Browser-based chat user interface and session state |
 | LangChain | Groq chat-model integration, prompt templates and text splitter |
-| Groq (`llama-3.1-8b-instant`) | LLM inference |
+| Groq (`qwen/qwen3.8-27b`) | LLM inference |
 | Hugging Face Sentence Transformers (all-MiniLM-L6-v2) | Embedding generation |
 | ChromaDB | Vector storage and retrieval |
 | PyMuPDF | PDF text extraction |

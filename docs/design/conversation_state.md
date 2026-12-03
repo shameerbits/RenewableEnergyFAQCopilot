@@ -28,7 +28,7 @@ Because the user interface is a Streamlit application, the conversation data is 
 | Session identification | Session ID generated once per browser session and kept in session state |
 | Stored information | Cleaned user question, assistant answer and the answer's sources |
 | Retrieval strategy | Last 5 question–answer pairs (10 messages) |
-| Context usage | Injected into the prompt, and up to the last 2 user questions are added to the retrieval query |
+| Context usage | Injected into the prompt, and used to rewrite follow-up questions into standalone retrieval queries |
 | Update strategy | Add the question and answer when the status is `ok` or `no_evidence`; never for invalid input or errors |
 | Persistence | Temporary, in-memory |
 | Initial lifetime | Until the browser session ends, the user clears the chat, or the server restarts |
@@ -146,7 +146,7 @@ When a new query is received:
 1. The Conversation Controller identifies the active session.
 2. The Memory Manager returns the recent conversation history for that session (**state read**).
 3. The history is used in two places:
-   - **Retrieval query:** if there is history, up to the last 2 user questions are placed before the current question, so a follow-up such as "What are its advantages?" is searched as "What is solar energy? What are its advantages?".
+   - **Retrieval query:** if the question is a follow-up, the LLM rewrites it into one standalone search question using the recent turns, so a follow-up such as "What are its advantages?" is searched as "What are the advantages of solar energy?". If the rewrite fails, up to the last 2 user questions are placed before the current question instead ("What is solar energy? What are its advantages?").
    - **Prompt:** the Prompt Builder adds the history as earlier messages, so the LLM can work out what words like "it" and "its" refer to.
 4. The LLM generates a response using the history, the retrieved passages and the current question.
 
@@ -154,7 +154,7 @@ Citation markers such as `[1]` are removed from earlier answers before they are 
 
 The history window is limited to control prompt size and token usage. The system prompt tells the LLM to use the history only to understand the question, not as a source of facts.
 
-Adding earlier questions to the retrieval query is a simple first approach that needs no extra LLM call. If testing shows it retrieves the wrong topic after the user changes subject, rewriting the follow-up into a standalone question with the LLM is the planned alternative.
+A question that names a new topic is treated as a topic change and searched on its own, so earlier questions do not pull in passages about the old topic.
 
 ---
 
@@ -220,9 +220,9 @@ How does it generate electricity?
 
 The Memory Manager retrieves the recent conversation history, allowing the system to interpret "it" as solar energy.
 
-The retrieval query is "What is solar energy? What are its advantages? How does it generate electricity?". It includes the last 2 user questions, so the topic from Turn 1 is still present and the search returns solar and photovoltaic passages.
+The question is a follow-up, so the LLM rewrites it as "How does solar energy generate electricity?" and the search returns solar and photovoltaic passages.
 
-If only the single previous question were used, the query would be "What are its advantages? How does it generate electricity?", which never mentions solar energy. This is why two earlier questions are included.
+If the rewrite fails, the fallback query "What is solar energy? What are its advantages? How does it generate electricity?" is used. It includes the last 2 user questions, so the topic from Turn 1 is still present; with only the single previous question, the query would never mention solar energy.
 
 The Prompt Builder combines the conversational context, retrieved knowledge and current question.
 
@@ -287,7 +287,7 @@ This follows the standard query order in [component_architecture.md](../architec
 1. Streamlit UI receives the user query from the browser and reads the session identifier from session state.
 2. Conversation Controller receives the query; the Input Processor validates it.
 3. Memory Manager returns the recent history (**state read**).
-4. Controller builds the retrieval query from up to the last 2 user questions and the current question.
+4. Controller builds the retrieval query: the question as typed, or for a follow-up an LLM-rewritten standalone question (fallback: up to the last 2 user questions and the current question).
 5. Retriever retrieves relevant renewable-energy passages; if none reaches the threshold, the fixed "not enough information" reply is used and steps 6–8 are skipped.
 6. Prompt Builder combines the query, conversation history and passages.
 7. LLM Client generates a response.
@@ -308,7 +308,7 @@ Limitations include:
 - Memory is lost when the browser session ends (for example, the tab is closed or the page is reloaded), when the user clears the chat, or when the Streamlit server restarts.
 - Each browser tab has its own session, so a conversation cannot be continued in a different tab or on a different device.
 - Conversation history is limited to the last 5 question–answer pairs.
-- The retrieval query only includes the last 2 user questions, so a reference to a topic from further back may not be retrieved well. After a change of topic, earlier questions may also pull in passages about the old topic for one or two turns.
+- Follow-up rewriting only sees the last 2 question–answer pairs, so a reference to a topic from further back may not be resolved. An ambiguous reference (for example "they" after an answer that mentions both panels and batteries) is resolved to one reading, which may not be the one the user meant.
 - No long-term user profile memory is implemented.
 - No persistent cross-session memory is implemented.
 - No automatic summarization of older conversations is implemented in the initial version.
