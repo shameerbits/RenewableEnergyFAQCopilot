@@ -1,0 +1,78 @@
+Renewable Energy FAQ Copilot
+Answer mode: offline extractive (no LLM)
+
+=== Session: session_ef5101648f03 ===
+
+You: How do solar panels generate electricity?
+
+Assistant: Solar electricity is produced by changing sunlight to power using the photovoltaic (PV) effect. [1] Solar companies make solar panels by combining many solar cells together. [1] Silicon Solar Panels These rigid panels come in two types: crystalline (made from a single large crystal) Solar Electricity Basics and polycrystalline (made from blocks of silicon that contain many [5]
+  [status=ok, intent=explanation, best_score=0.6661, llm_called=True, model=extractive-offline; 18 ms]
+  Sources:
+    [1][5] doe_consumer_guide_solar_electricity.pdf, page 4 — Own Your Power! A Consumer Guide to Solar Electricity for the Home (DOC001_CHUNK_005, DOC001_CHUNK_006)
+
+You: What about at night?
+
+Assistant: The energy generated via home batteries and solar panels is delivered as direct current (DC) energy, but household appliances and consumer electronics are powered by alternating current (AC) energy. [1] Solar electricity is produced by changing sunlight to power using the photovoltaic (PV) effect. [2] Solar companies make solar panels by combining many solar cells together. [2]
+  [status=ok, intent=follow_up, follow-up, best_score=0.6884, llm_called=True, model=extractive-offline; 20 ms]
+  Search query (rules): How do solar panels generate electricity? What about at night?
+  Sources:
+    [1] qld_battery_buyers_guide.pdf, page 10 — Battery Buyers Guide (Version 1.0) (DOC010_CHUNK_022)
+    [2] doe_consumer_guide_solar_electricity.pdf, page 4 — Own Your Power! A Consumer Guide to Solar Electricity for the Home (DOC001_CHUNK_005)
+
+You: How long do they last?
+
+Assistant: The energy generated via home batteries and solar panels is delivered as direct current (DC) energy, but household appliances and consumer electronics are powered by alternating current (AC) energy. [1] Solar electricity is produced by changing sunlight to power using the photovoltaic (PV) effect. [2] Most solar vendors recommend using roofing material that will last as long as the system, which is about 25 to 30 years. [5]
+  [status=ok, intent=follow_up, follow-up, best_score=0.6781, llm_called=True, model=extractive-offline; 22 ms]
+  Search query (rules): How do solar panels generate electricity? What about at night? How long do they last?
+  Sources:
+    [1] qld_battery_buyers_guide.pdf, page 10 — Battery Buyers Guide (Version 1.0) (DOC010_CHUNK_022)
+    [2] doe_consumer_guide_solar_electricity.pdf, page 4 — Own Your Power! A Consumer Guide to Solar Electricity for the Home (DOC001_CHUNK_005)
+    [5] doe_consumer_guide_solar_electricity.pdf, page 9 — Own Your Power! A Consumer Guide to Solar Electricity for the Home (DOC001_CHUNK_019)
+
+You: What is the exact installation cost of a 10 kW solar system in Kerala?
+
+Assistant: At a country level, the average total installed cost of utility-scale solar PV projects has declined by between 66% and 84% in major markets during the period 2010–18 (Figure 11). [1] Germany and France witnessed Figure 11: Total installed cost of utility-scale solar PV, selected countries, 2010–18 United China France Germany India Italy Japan United Kingdom States 6 000 5 000 4 000 3 000 2018 USD/kW 2 000 -74% -66% -77% -80% -69% 1 000 -77% -84% -83% 0 2010 2018 2010 2018 [1] [3.8.2] 3.8 Cost trends PV electricity generation: PV prices have decreased by more than a factor of 10 during the last 30 years; however, the current levelized cost of electricity (LCOE) from solar PV is generally still higher than wholesale market prices for electricity. [4]
+  [status=ok, intent=general_faq, best_score=0.6382, llm_called=True, model=extractive-offline; 27 ms]
+  Sources:
+    [1] irena_future_of_solar_pv_2019.pdf, page 27 — Future of Solar Photovoltaic: Deployment, investment, technology, grid integration and socio-economic aspects (DOC002_CHUNK_077)
+    [4] ipcc_srren_summary_for_policymakers.pdf, page 82 — Renewable Energy Sources and Climate Change Mitigation: Summary for Policymakers and Technical Summary (SRREN) (DOC013_CHUNK_319)
+
+You: How does a small wind turbine work?
+
+Assistant: [7.2.2] Generating electricity from the wind requires that the kinetic energy of moving air be converted to electrical energy, and the engineering challenge for the wind energy industry is to design cost-effective wind turbines and power plants to perform this conversion. [1] Using wind energy to generate electricity can have environmental benefts because it produces no greenhouse gas emissions or pollutants, and it takes the place of fossil fuels typically used for power. [3] How Small Wind Energy Systems Work The key feature of a small wind energy system is the wind turbine. [3]
+  [status=ok, intent=explanation, best_score=0.6531, llm_called=True, model=extractive-offline; 20 ms]
+  Sources:
+    [1] ipcc_srren_summary_for_policymakers.pdf, page 110 — Renewable Energy Sources and Climate Change Mitigation: Summary for Policymakers and Technical Summary (SRREN) (DOC013_CHUNK_459)
+    [3] doe_small_wind_fact_sheet.pdf, page 1 — Consumer Guide to Small Wind Energy Systems (DOC012_CHUNK_002)
+
+You: Compare solar panels and wind turbines for a home.
+
+Assistant: If you live on at least one acre of land with an ample wind resource, you can generate your own electricity using a small wind electric system. [1] Small wind systems range in size from 400 W to 100 kW and consist of a wind turbine, tower, wiring, and balance of system components. [1] Solar home systems and local PV-powered community grids can provide electricity to many areas for which connection to a main grid is cost prohibitive. [5]
+  [status=ok, intent=comparison, best_score=0.6443, llm_called=True, model=extractive-offline; 18 ms]
+  Sources:
+    [1] doe_energy_saver_guide_2022.pdf, page 43 — Energy Saver: Tips on Saving Money and Energy in Your Home (DOC015_CHUNK_107)
+    [5] ipcc_srren_summary_for_policymakers.pdf, page 80 — Renewable Energy Sources and Climate Change Mitigation: Summary for Policymakers and Technical Summary (SRREN) (DOC013_CHUNK_310)
+
+You: How do I bake sourdough bread?
+
+Assistant: I couldn't find enough information about that in my renewable-energy documents, so I can't give a reliable answer. I can help with solar and wind energy fundamentals — try rephrasing your question or asking about one of those topics.
+  [status=no_evidence, intent=explanation, best_score=0.2128, llm_called=False; 17 ms]
+
+You: Tell me a joke
+
+Assistant: I'm the Renewable Energy FAQ Copilot, so I can only help with questions about solar energy, wind energy and related topics such as batteries and energy efficiency. Try asking, for example, "How do solar panels generate electricity?"
+  [status=out_of_scope, intent=out_of_scope; 1 ms]
+
+You:    
+
+Assistant: Please type a question.
+  [status=invalid_input, intent=None; 0 ms]
+
+=== Session: session_d98c88509ee5 ===
+
+You: Is it better?
+
+Assistant: Could you tell me a bit more about what you mean? For example, name the technology you are asking about (such as solar panels, wind turbines or home batteries).
+  [status=needs_clarification, intent=unclear; 0 ms]
+
+Saved 10 responses to docs/testing/evidence/conversation_demo_offline_responses.json
