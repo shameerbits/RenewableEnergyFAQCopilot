@@ -30,7 +30,7 @@ flowchart LR
         RV["Response Validator<br/>response_validator.py"]
     end
 
-    GROQ(["Groq API<br/>llama-3.1-8b-instant"])
+    GROQ(["Groq API<br/>qwen/qwen3.8-27b"])
 
     subgraph ING["Offline ingestion - ingest_documents.py - L6"]
         PDF["PDFs in data/raw/"]
@@ -56,7 +56,7 @@ flowchart LR
     CC -->|"Call 7: add_turn(question, answer) (STATE UPDATE)"| MM
 
     RET -->|"embed_query()"| EMB
-    RET -->|"query(vector, k=4)"| VSM
+    RET -->|"query(vector, k=5)"| VSM
     VSM <--> KB
     LLM <-->|"HTTPS chat completion"| GROQ
 

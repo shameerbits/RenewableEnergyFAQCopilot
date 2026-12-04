@@ -16,7 +16,7 @@ The technology stack is selected based on implementation simplicity, modularity,
 | User interface | Streamlit | Chat widgets and session state in pure Python; easy to show citations and retrieved passages | CLI, Gradio, FastAPI + web frontend | Re-runs the script on every interaction, so resources must be cached; state is lost on reload |
 | Orchestration | Custom Conversation Controller | Decisions (input check, evidence threshold, fallbacks, memory writes) are explicit, owned by the team and unit-testable | LangChain chains or agents, LangGraph | More code to write than a ready-made chain |
 | LLM integration | LangChain components: `ChatGroq`, `ChatPromptTemplate`, text splitter | Tested integrations without handing control flow to a framework | Groq Python SDK directly; full LangChain chains | Extra dependency; LangChain versions change often, so versions are pinned |
-| LLM | Groq, `llama-3.1-8b-instant` | Very fast hosted inference; free tier; an 8B model is enough to rephrase supplied passages | `llama-3.3-70b-versatile` on Groq (better reasoning, slower, lower limits); OpenAI; local model via Ollama | Needs internet; free-tier rate limits; Groq may retire models, so the model name is configurable |
+| LLM | Groq, `qwen/qwen3.8-27b` | Fast hosted inference; free tier; follows the grounding and citation instructions and cites a passage after each statement | `openai/gpt-oss-20b` and `openai/gpt-oss-120b` on Groq; OpenAI; local model via Ollama | Needs internet; free-tier rate limits; Groq may retire models, so the model name is configurable |
 | Embeddings | Sentence Transformers `all-MiniLM-L6-v2` | Runs locally on CPU; free; small (about 90 MB); fast; widely used baseline | `all-mpnet-base-v2` (more accurate, slower); hosted embedding APIs | Reads at most 256 word pieces per text, so chunks are kept to 150 words; English only |
 | Vector database | ChromaDB (persistent, cosine) | Stores text, vectors and metadata together; returns distance scores for the evidence threshold; Python-native | FAISS (no metadata store); pgvector (needs a database server) | Not designed for very large collections; adequate for a few thousand chunks |
 | PDF extraction | PyMuPDF | Fast, accurate page-by-page extraction, so page numbers can be cited | pypdf | AGPL licence; acceptable for an academic, non-distributed project |
@@ -87,9 +87,9 @@ LangChain adds a dependency whose interfaces change between versions. Package ve
 
 Groq is selected as the LLM inference provider.
 
-**Initial model:** `llama-3.1-8b-instant`, set through `GROQ_MODEL` in `.env`. Temperature 0.2, maximum 512 output tokens, 30-second timeout and one retry (see [component_interfaces.md](component_interfaces.md) Section 4.7).
+**Model:** `qwen/qwen3.8-27b`, set through `GROQ_MODEL` in `.env`. Temperature 0.2, maximum 512 output tokens, 30-second timeout and one retry (see [component_interfaces.md](component_interfaces.md) Section 4.7).
 
-**Why this model:** the model only needs to rephrase and combine short passages that are supplied in the prompt, so a small, fast model is sufficient and keeps latency low and free-tier usage modest. If testing shows weak answers for comparison questions (UC3), `llama-3.3-70b-versatile` can be selected by changing `GROQ_MODEL`, without code changes. Model availability will be checked against Groq's current model list at implementation time.
+**Why this model:** the model needs to rephrase and combine short passages that are supplied in the prompt, cite each statement and say clearly when the passages do not answer the question. A mid-sized model does this reliably while keeping latency low. Another Groq model, such as `openai/gpt-oss-20b`, can be selected by changing `GROQ_MODEL`, without code changes.
 
 **Justification:**
 
@@ -171,7 +171,7 @@ ChromaDB is selected as the vector database.
 
 ChromaDB provides a straightforward solution for storing and retrieving document embeddings and associated metadata within the initial application.
 
-**Configuration:** a persistent collection named `renewable_energy_faq` in `data/chroma/`, created with the cosine metric (`hnsw:space = "cosine"`). Queries return the top 4 chunks with distances, which the Retriever converts to similarity scores for the evidence threshold.
+**Configuration:** a persistent collection named `renewable_energy_faq` in `data/chroma/`, created with the cosine metric (`hnsw:space = "cosine"`). Queries return the top 5 chunks with distances, which the Retriever converts to similarity scores for the evidence threshold.
 
 #### 3.6 PyMuPDF
 
@@ -300,12 +300,12 @@ Expected time per question. These are design estimates and will be replaced with
 |---|---|---|
 | Input processing and memory read | Under 10 ms | In-memory operations |
 | Query embedding (all-MiniLM-L6-v2 on CPU) | About 10–50 ms | Model loaded once and cached |
-| ChromaDB top-4 search | Under 50 ms | Small local collection (a few thousand chunks) |
+| ChromaDB top-5 search | Under 50 ms | Small local collection (a few thousand chunks) |
 | Groq generation | About 1–3 s | Dominant cost; depends on prompt size and service load |
 | **Total, answered question** | **About 1–3 s** | |
 | **Total, "not enough information"** | **Under about 0.1 s** | LLM is not called |
 
-The prompt is kept small: the system instructions, at most 5 previous question–answer pairs and 4 passages of about 800 characters each, which is expected to stay under about 2,500 tokens.
+The prompt is kept small: the system instructions, at most 5 previous question–answer pairs and 5 passages of about 800 characters each, which is expected to stay under about 2,500 tokens.
 
 Start-up costs are paid once. The first run downloads the embedding model (about 90 MB), and each server start loads it in a few seconds. Both are cached with `st.cache_resource`. Ingestion runs offline, so it never slows down a question.
 
@@ -313,7 +313,7 @@ Start-up costs are paid once. The first run downloads the embedding model (about
 
 | Risk | Mitigation |
 |---|---|
-| Groq timeout, rate limit or server error | 30-second timeout, one retry after 2 seconds, then a fallback message; the conversation continues |
+| Groq timeout, rate limit or server error | 30-second timeout and one retry (after 2 seconds; for a rate limit, after the wait Groq requests, up to 20 seconds), then a fallback message; the conversation continues |
 | Embedding or ChromaDB failure | Caught by the Retriever; the user sees a "knowledge base unavailable" message |
 | Missing API key or empty knowledge base | Detected at startup; the UI shows setup instructions instead of failing on the first question |
 | LLM answers without support | Evidence threshold before the LLM call, grounding instructions, and sources built from retrieval metadata only |
@@ -333,9 +333,9 @@ The full failure table is in [component_interfaces.md](component_interfaces.md) 
 
 Cost controls:
 
-- At most one LLM call per question.
+- At most one LLM call per standalone question, and two per follow-up question (query rewrite and answer).
 - No LLM call when there is no evidence.
-- History capped at 5 question–answer pairs, top-k capped at 4 and output capped at 512 tokens.
+- History capped at 5 question–answer pairs, top-k capped at 5 and output capped at 512 tokens.
 
 The expected usage for development, testing and the demonstration (tens to a few hundred questions) is expected to stay within the free tier.
 

@@ -1,0 +1,885 @@
+[
+  {
+    "session_id": "session_ef5101648f03",
+    "user_query": "How do solar panels generate electricity?",
+    "search_query": "How do solar panels generate electricity?",
+    "query_rewrite": "none",
+    "intent": "explanation",
+    "is_follow_up": false,
+    "current_topic": "solar",
+    "status": "ok",
+    "answer": "Solar electricity is produced by changing sunlight to power using the photovoltaic (PV) effect. [1] Solar companies make solar panels by combining many solar cells together. [1] Silicon Solar Panels These rigid panels come in two types: crystalline (made from a single large crystal) Solar Electricity Basics and polycrystalline (made from blocks of silicon that contain many [5]",
+    "grounded": true,
+    "sources": [
+      {
+        "document_id": "DOC001",
+        "source_file": "doe_consumer_guide_solar_electricity.pdf",
+        "title": "Own Your Power! A Consumer Guide to Solar Electricity for the Home",
+        "publisher": "U.S. DOE",
+        "page_number": 4,
+        "chunk_ids": [
+          "DOC001_CHUNK_005",
+          "DOC001_CHUNK_006"
+        ],
+        "passage_numbers": [
+          1,
+          5
+        ]
+      }
+    ],
+    "passages": [
+      {
+        "chunk_id": "DOC001_CHUNK_005",
+        "document_id": "DOC001",
+        "source_file": "doe_consumer_guide_solar_electricity.pdf",
+        "title": "Own Your Power! A Consumer Guide to Solar Electricity for the Home",
+        "publisher": "U.S. DOE",
+        "topic": "solar",
+        "page_number": 4,
+        "page_end": 4,
+        "score": 0.6661,
+        "text": "Davis, California, uses EnergyTiles® made by BP Solar.\n\nSolar electricity is produced by changing sunlight to power using the photovoltaic (PV) effect. The PV effect causes an electrical current to flow through a solar cell when exposed to sunlight. Solar cells power everything from calculators and remote highway signs to homes, commercial buildings, and large power plants. Solar cells power all satellites in space, making them responsible for the world’s communications products.\n\nSolar companies make solar panels by combining many solar cells together. Several solar panels combined make a solar array. When solar panels are strung together in series and combined with other components, they become a solar electric system or solar array. A solar electric system can meet part or all of a home’s electricity needs, offsetting 25% to 50% of most homeowners’ power with solar electricity.\n\nTypes of Solar Panels\n\nThere are two conventional types of\n\nQuick Tip",
+        "number": 1
+      },
+      {
+        "chunk_id": "DOC013_CHUNK_276",
+        "document_id": "DOC013",
+        "source_file": "ipcc_srren_summary_for_policymakers.pdf",
+        "title": "Renewable Energy Sources and Climate Change Mitigation: Summary for Policymakers and Technical Summary (SRREN)",
+        "publisher": "IPCC",
+        "topic": "renewable_basics",
+        "page_number": 76,
+        "page_end": 76,
+        "score": 0.6632,
+        "text": "thin sheet of semiconductor material such as silicon is placed in the Sun. The sheet, known as a cell, consists of two distinct layers formed by introducing impurities into the silicon resulting in an n-type layer and a p-type layer that form a junction at the interface. Solar photons striking the cell generate electron-hole pairs that are separated spatially by an internal electric fi eld at the junction. This creates negative charges on one side of the interface and positive charges are on the other side. This resulting charge separation creates a voltage. When the two sides of the illuminated cell are connected to a load, current fl ows from one side of the device via the load to the other side of the cell generating electricity. [3.3.3]\n\nConcentrating solar power electricity generation: CSP technologies produce electricity by concentrating the Sun’s rays to heat a medium that is then used",
+        "number": 2
+      },
+      {
+        "chunk_id": "DOC013_CHUNK_829",
+        "document_id": "DOC013",
+        "source_file": "ipcc_srren_summary_for_policymakers.pdf",
+        "title": "Renewable Energy Sources and Climate Change Mitigation: Summary for Policymakers and Technical Summary (SRREN)",
+        "publisher": "IPCC",
+        "topic": "renewable_basics",
+        "page_number": 179,
+        "page_end": 179,
+        "score": 0.6205,
+        "text": "interacting with each other and with their abiotic environment, that is capable of selfregulation to a certain degree. Depending on the focus of interest or study the extent of an ecosystem may range from very small spatial scales to the entire planet.\n\nPower density is typically understood as the capacity deliverable of solar, wind, biomass, hydropower or ocean power per unit area (watts/m2). For batteries the capacity per unit weight (watts/kg) is used.\n\nDirect solar energy - See solar energy\n\nElectricity: The flow of passing charge through a conductor, driven by a difference in voltage between the ends of the conductor. Electrical power is generated by work from heat in a gas or steam turbine or from wind, oceans or falling water, or produced directly from sunlight using a photovoltaic device or chemically in a fuel cell. Being a current, electricity cannot be stored and requires wires and cables for",
+        "number": 3
+      },
+      {
+        "chunk_id": "DOC001_CHUNK_009",
+        "document_id": "DOC001",
+        "source_file": "doe_consumer_guide_solar_electricity.pdf",
+        "title": "Own Your Power! A Consumer Guide to Solar Electricity for the Home",
+        "publisher": "U.S. DOE",
+        "topic": "solar",
+        "page_number": 5,
+        "page_end": 6,
+        "score": 0.6047,
+        "text": "of solar panels, an inverter, a battery, a charge controller, wiring, and support structure. The three most common types of solar electric systems are grid-connected, grid-connected with battery backup, and off-grid (stand-alone). Each has distinct applications and components.\n\nGrid-Connected\n\nIn this system, the solar panels are connected to your local utility electrical grid to complement your normal power supply from your utility company. Grid-connected systems consist of:\n\n• Solar panels mounted on the roof • An inverter to convert electricity produced by the system from direct current (DC) energy into alternating current (AC) energy • A junction box that connects the solar panel wiring to the breaker panel on the home • A power meter that displays how much power the home produces and uses • A disconnect switch that, for safety reasons, prevents the system from sending power to the grid during power outages (this is called islanding).\n\nGrid-Connected",
+        "number": 4
+      },
+      {
+        "chunk_id": "DOC001_CHUNK_006",
+        "document_id": "DOC001",
+        "source_file": "doe_consumer_guide_solar_electricity.pdf",
+        "title": "Own Your Power! A Consumer Guide to Solar Electricity for the Home",
+        "publisher": "U.S. DOE",
+        "topic": "solar",
+        "page_number": 4,
+        "page_end": 5,
+        "score": 0.6,
+        "text": "or all of a home’s electricity needs, offsetting 25% to 50% of most homeowners’ power with solar electricity.\n\nTypes of Solar Panels\n\nThere are two conventional types of\n\nQuick Tip\n\nA south-facing roof is most effective,\n\nbut a roof over a carport, garage, or porch that receives no shading from other buildings or trees will work well.\n\nsolar panels: crystalline silicon and thin film. The most common solar cell material is crystalline silicon, but newer materials for making solar cells include thin-film materials such as amorphous\n\nsilicon and cadmium telluride. More recently, solar companies have begun to use plastic and aluminum foil to produce solar electricity, but it may be several years before these new products become available to consumers.\n\nSilicon Solar Panels\n\nThese rigid panels come in two types: crystalline (made from a single large crystal)\n\nSolar Electricity Basics\n\nand polycrystalline (made from blocks of silicon that contain many",
+        "number": 5
+      }
+    ],
+    "confidence": null,
+    "retrieval_used": true,
+    "llm_called": true,
+    "model": "extractive-offline",
+    "validation": {
+      "passed": true,
+      "checks": {
+        "non_empty": true,
+        "citations_found": [
+          1,
+          5
+        ],
+        "invalid_citations_removed": [],
+        "sources_mode": "cited",
+        "truncated": false,
+        "fabricated_references": [],
+        "unsupported_numbers": [],
+        "addresses_question": true
+      },
+      "warnings": []
+    },
+    "retrieved_count": 5,
+    "best_score": 0.6661,
+    "latency_ms": 18
+  },
+  {
+    "session_id": "session_ef5101648f03",
+    "user_query": "What about at night?",
+    "search_query": "How do solar panels generate electricity? What about at night?",
+    "query_rewrite": "rules",
+    "intent": "follow_up",
+    "is_follow_up": true,
+    "current_topic": "solar",
+    "status": "ok",
+    "answer": "The energy generated via home batteries and solar panels is delivered as direct current (DC) energy, but household appliances and consumer electronics are powered by alternating current (AC) energy. [1] Solar electricity is produced by changing sunlight to power using the photovoltaic (PV) effect. [2] Solar companies make solar panels by combining many solar cells together. [2]",
+    "grounded": true,
+    "sources": [
+      {
+        "document_id": "DOC010",
+        "source_file": "qld_battery_buyers_guide.pdf",
+        "title": "Battery Buyers Guide (Version 1.0)",
+        "publisher": "Queensland Government",
+        "page_number": 10,
+        "chunk_ids": [
+          "DOC010_CHUNK_022"
+        ],
+        "passage_numbers": [
+          1
+        ]
+      },
+      {
+        "document_id": "DOC001",
+        "source_file": "doe_consumer_guide_solar_electricity.pdf",
+        "title": "Own Your Power! A Consumer Guide to Solar Electricity for the Home",
+        "publisher": "U.S. DOE",
+        "page_number": 4,
+        "chunk_ids": [
+          "DOC001_CHUNK_005"
+        ],
+        "passage_numbers": [
+          2
+        ]
+      }
+    ],
+    "passages": [
+      {
+        "chunk_id": "DOC010_CHUNK_022",
+        "document_id": "DOC010",
+        "source_file": "qld_battery_buyers_guide.pdf",
+        "title": "Battery Buyers Guide (Version 1.0)",
+        "publisher": "Queensland Government",
+        "topic": "batteries",
+        "page_number": 10,
+        "page_end": 10,
+        "score": 0.6884,
+        "text": "overnight, which is outside of solar generation, is reliant on the grid. With a solar battery system, excess energy generated during the day is used to charge the battery. This means some of your power usage can also be met outside of daylight hours. Once the battery is fully charged, any excess energy is then exported to the grid.\n\nThe energy generated via home batteries and solar panels is delivered as direct current (DC) energy, but household appliances and consumer electronics are powered by alternating current (AC) energy. Therefore, an inverter is required to convert DC generated energy into AC for household consumption.\n\nHow a home solar battery system works\n\nThe size of your home battery will determine what you can do with it. For example, your battery needs to match the energy needs of your home. If your battery is too small, it may not be capable of meeting",
+        "number": 1
+      },
+      {
+        "chunk_id": "DOC001_CHUNK_005",
+        "document_id": "DOC001",
+        "source_file": "doe_consumer_guide_solar_electricity.pdf",
+        "title": "Own Your Power! A Consumer Guide to Solar Electricity for the Home",
+        "publisher": "U.S. DOE",
+        "topic": "solar",
+        "page_number": 4,
+        "page_end": 4,
+        "score": 0.6118,
+        "text": "Davis, California, uses EnergyTiles® made by BP Solar.\n\nSolar electricity is produced by changing sunlight to power using the photovoltaic (PV) effect. The PV effect causes an electrical current to flow through a solar cell when exposed to sunlight. Solar cells power everything from calculators and remote highway signs to homes, commercial buildings, and large power plants. Solar cells power all satellites in space, making them responsible for the world’s communications products.\n\nSolar companies make solar panels by combining many solar cells together. Several solar panels combined make a solar array. When solar panels are strung together in series and combined with other components, they become a solar electric system or solar array. A solar electric system can meet part or all of a home’s electricity needs, offsetting 25% to 50% of most homeowners’ power with solar electricity.\n\nTypes of Solar Panels\n\nThere are two conventional types of\n\nQuick Tip",
+        "number": 2
+      },
+      {
+        "chunk_id": "DOC013_CHUNK_276",
+        "document_id": "DOC013",
+        "source_file": "ipcc_srren_summary_for_policymakers.pdf",
+        "title": "Renewable Energy Sources and Climate Change Mitigation: Summary for Policymakers and Technical Summary (SRREN)",
+        "publisher": "IPCC",
+        "topic": "renewable_basics",
+        "page_number": 76,
+        "page_end": 76,
+        "score": 0.6035,
+        "text": "thin sheet of semiconductor material such as silicon is placed in the Sun. The sheet, known as a cell, consists of two distinct layers formed by introducing impurities into the silicon resulting in an n-type layer and a p-type layer that form a junction at the interface. Solar photons striking the cell generate electron-hole pairs that are separated spatially by an internal electric fi eld at the junction. This creates negative charges on one side of the interface and positive charges are on the other side. This resulting charge separation creates a voltage. When the two sides of the illuminated cell are connected to a load, current fl ows from one side of the device via the load to the other side of the cell generating electricity. [3.3.3]\n\nConcentrating solar power electricity generation: CSP technologies produce electricity by concentrating the Sun’s rays to heat a medium that is then used",
+        "number": 3
+      },
+      {
+        "chunk_id": "DOC001_CHUNK_012",
+        "document_id": "DOC001",
+        "source_file": "doe_consumer_guide_solar_electricity.pdf",
+        "title": "Own Your Power! A Consumer Guide to Solar Electricity for the Home",
+        "publisher": "U.S. DOE",
+        "topic": "solar",
+        "page_number": 6,
+        "page_end": 7,
+        "score": 0.5965,
+        "text": "represents the home’s main source of power. Batteries store unused solar energy for use at night. Generators, small wind systems, and other backup fuel sources are sometimes used as backup power when the solar power stored in the batteries is not enough to meet household needs. These systems consist of the following:\n\nSolar Electricity Basics\n\n• Solar panels mounted on the roof • An inverter to convert electricity produced by the system from DC into AC energy • A rectifier (sometimes used to change AC to DC and back again to get the most use out of a system) • A charge controller to prevent overcharging the battery • A junction box that connects the solar panel wiring to the breaker panel on the home • A junction box for backup power supply from a generator • A power meter that displays the amount of power used, produced, and stored",
+        "number": 4
+      },
+      {
+        "chunk_id": "DOC010_CHUNK_021",
+        "document_id": "DOC010",
+        "source_file": "qld_battery_buyers_guide.pdf",
+        "title": "Battery Buyers Guide (Version 1.0)",
+        "publisher": "Queensland Government",
+        "topic": "batteries",
+        "page_number": 9,
+        "page_end": 10,
+        "score": 0.5813,
+        "text": "keep in mind:\n\n• One-time Setup Fee: There may be a one-off fee associated with setting up a dynamic connection. • VPP Participation: If you plan to participate in a VPP, operators may require you to have a dynamic connection.\n\n5. Home battery basics\n\nThe following section answers some of the common questions about solar battery systems and how they might work for you.\n\nHow does a home battery system work?\n\nWhile the sun is up, energy is generated via your solar panels and used to power your home. In a typical home, this is likely to meet your standard energy usage, and any excess solar energy is then exported to the grid. However, energy consumed during the evening and overnight, which is outside of solar generation, is reliant on the grid. With a solar battery system, excess energy generated during the day is used to charge the battery. This",
+        "number": 5
+      }
+    ],
+    "confidence": null,
+    "retrieval_used": true,
+    "llm_called": true,
+    "model": "extractive-offline",
+    "validation": {
+      "passed": true,
+      "checks": {
+        "non_empty": true,
+        "citations_found": [
+          1,
+          2
+        ],
+        "invalid_citations_removed": [],
+        "sources_mode": "cited",
+        "truncated": false,
+        "fabricated_references": [],
+        "unsupported_numbers": [],
+        "addresses_question": true
+      },
+      "warnings": []
+    },
+    "retrieved_count": 5,
+    "best_score": 0.6884,
+    "latency_ms": 20
+  },
+  {
+    "session_id": "session_ef5101648f03",
+    "user_query": "How long do they last?",
+    "search_query": "How do solar panels generate electricity? What about at night? How long do they last?",
+    "query_rewrite": "rules",
+    "intent": "follow_up",
+    "is_follow_up": true,
+    "current_topic": "solar",
+    "status": "ok",
+    "answer": "The energy generated via home batteries and solar panels is delivered as direct current (DC) energy, but household appliances and consumer electronics are powered by alternating current (AC) energy. [1] Solar electricity is produced by changing sunlight to power using the photovoltaic (PV) effect. [2] Most solar vendors recommend using roofing material that will last as long as the system, which is about 25 to 30 years. [5]",
+    "grounded": true,
+    "sources": [
+      {
+        "document_id": "DOC010",
+        "source_file": "qld_battery_buyers_guide.pdf",
+        "title": "Battery Buyers Guide (Version 1.0)",
+        "publisher": "Queensland Government",
+        "page_number": 10,
+        "chunk_ids": [
+          "DOC010_CHUNK_022"
+        ],
+        "passage_numbers": [
+          1
+        ]
+      },
+      {
+        "document_id": "DOC001",
+        "source_file": "doe_consumer_guide_solar_electricity.pdf",
+        "title": "Own Your Power! A Consumer Guide to Solar Electricity for the Home",
+        "publisher": "U.S. DOE",
+        "page_number": 4,
+        "chunk_ids": [
+          "DOC001_CHUNK_005"
+        ],
+        "passage_numbers": [
+          2
+        ]
+      },
+      {
+        "document_id": "DOC001",
+        "source_file": "doe_consumer_guide_solar_electricity.pdf",
+        "title": "Own Your Power! A Consumer Guide to Solar Electricity for the Home",
+        "publisher": "U.S. DOE",
+        "page_number": 9,
+        "chunk_ids": [
+          "DOC001_CHUNK_019"
+        ],
+        "passage_numbers": [
+          5
+        ]
+      }
+    ],
+    "passages": [
+      {
+        "chunk_id": "DOC010_CHUNK_022",
+        "document_id": "DOC010",
+        "source_file": "qld_battery_buyers_guide.pdf",
+        "title": "Battery Buyers Guide (Version 1.0)",
+        "publisher": "Queensland Government",
+        "topic": "batteries",
+        "page_number": 10,
+        "page_end": 10,
+        "score": 0.6781,
+        "text": "overnight, which is outside of solar generation, is reliant on the grid. With a solar battery system, excess energy generated during the day is used to charge the battery. This means some of your power usage can also be met outside of daylight hours. Once the battery is fully charged, any excess energy is then exported to the grid.\n\nThe energy generated via home batteries and solar panels is delivered as direct current (DC) energy, but household appliances and consumer electronics are powered by alternating current (AC) energy. Therefore, an inverter is required to convert DC generated energy into AC for household consumption.\n\nHow a home solar battery system works\n\nThe size of your home battery will determine what you can do with it. For example, your battery needs to match the energy needs of your home. If your battery is too small, it may not be capable of meeting",
+        "number": 1
+      },
+      {
+        "chunk_id": "DOC001_CHUNK_005",
+        "document_id": "DOC001",
+        "source_file": "doe_consumer_guide_solar_electricity.pdf",
+        "title": "Own Your Power! A Consumer Guide to Solar Electricity for the Home",
+        "publisher": "U.S. DOE",
+        "topic": "solar",
+        "page_number": 4,
+        "page_end": 4,
+        "score": 0.6113,
+        "text": "Davis, California, uses EnergyTiles® made by BP Solar.\n\nSolar electricity is produced by changing sunlight to power using the photovoltaic (PV) effect. The PV effect causes an electrical current to flow through a solar cell when exposed to sunlight. Solar cells power everything from calculators and remote highway signs to homes, commercial buildings, and large power plants. Solar cells power all satellites in space, making them responsible for the world’s communications products.\n\nSolar companies make solar panels by combining many solar cells together. Several solar panels combined make a solar array. When solar panels are strung together in series and combined with other components, they become a solar electric system or solar array. A solar electric system can meet part or all of a home’s electricity needs, offsetting 25% to 50% of most homeowners’ power with solar electricity.\n\nTypes of Solar Panels\n\nThere are two conventional types of\n\nQuick Tip",
+        "number": 2
+      },
+      {
+        "chunk_id": "DOC001_CHUNK_013",
+        "document_id": "DOC001",
+        "source_file": "doe_consumer_guide_solar_electricity.pdf",
+        "title": "Own Your Power! A Consumer Guide to Solar Electricity for the Home",
+        "publisher": "U.S. DOE",
+        "topic": "solar",
+        "page_number": 7,
+        "page_end": 7,
+        "score": 0.6027,
+        "text": "breaker panel on the home • A junction box for backup power supply from a generator • A power meter that displays the amount of power used, produced, and stored in the battery bank • A disconnect switch to prevent islanding during power outages.\n\nPower Produced by a Solar Electric System\n\nSolar panels are assigned a rating in watts based on the maximum power they can produce under ideal sun and temperature conditions. You can use this rated output to estimate the number of panels you’ll need to meet some or all of your electricity needs. However, the exact amount of energy produced by a solar electric system also depends on roof orientation and tilt, as well as other factors such as shading, dust, panel conversion, and wire losses.\n\nIn sunny climates such as California, an average 1-kilowatt system with optimal orientation and tilt will produce between 1,400 and 1,700",
+        "number": 3
+      },
+      {
+        "chunk_id": "DOC001_CHUNK_012",
+        "document_id": "DOC001",
+        "source_file": "doe_consumer_guide_solar_electricity.pdf",
+        "title": "Own Your Power! A Consumer Guide to Solar Electricity for the Home",
+        "publisher": "U.S. DOE",
+        "topic": "solar",
+        "page_number": 6,
+        "page_end": 7,
+        "score": 0.6003,
+        "text": "represents the home’s main source of power. Batteries store unused solar energy for use at night. Generators, small wind systems, and other backup fuel sources are sometimes used as backup power when the solar power stored in the batteries is not enough to meet household needs. These systems consist of the following:\n\nSolar Electricity Basics\n\n• Solar panels mounted on the roof • An inverter to convert electricity produced by the system from DC into AC energy • A rectifier (sometimes used to change AC to DC and back again to get the most use out of a system) • A charge controller to prevent overcharging the battery • A junction box that connects the solar panel wiring to the breaker panel on the home • A junction box for backup power supply from a generator • A power meter that displays the amount of power used, produced, and stored",
+        "number": 4
+      },
+      {
+        "chunk_id": "DOC001_CHUNK_019",
+        "document_id": "DOC001",
+        "source_file": "doe_consumer_guide_solar_electricity.pdf",
+        "title": "Own Your Power! A Consumer Guide to Solar Electricity for the Home",
+        "publisher": "U.S. DOE",
+        "topic": "solar",
+        "page_number": 9,
+        "page_end": 10,
+        "score": 0.591,
+        "text": "they can be mounted on a pole or in your yard. Solar panels can also be integrated into roof shingles and tiles. Some even come as “peel-and-stick” laminates for metal standing-seam roofs.\n\nCondition\n\nIf your roof is more than 15 years old, you may want to consider replacing it when you purchase your solar electric system. Most solar vendors recommend using roofing material that will last as long as the system, which is about 25 to 30 years.\n\nSun’s Path During Summer and Winter\n\nJune 21\n\nDecember\n\n21\n\nEast\n\nNorth\n\nSolar panel (module)\n\nMake sure the roof can hold the weight of the system, which is estimated at 3 to 5 pounds per square foot, depending on the type of technology used and installation methods.\n\nShading\n\nHow To Choose a System\n\nShading a panel reduces its performance because it blocks sunlight. The most common items that shade solar panels are",
+        "number": 5
+      }
+    ],
+    "confidence": null,
+    "retrieval_used": true,
+    "llm_called": true,
+    "model": "extractive-offline",
+    "validation": {
+      "passed": true,
+      "checks": {
+        "non_empty": true,
+        "citations_found": [
+          1,
+          2,
+          5
+        ],
+        "invalid_citations_removed": [],
+        "sources_mode": "cited",
+        "truncated": false,
+        "fabricated_references": [],
+        "unsupported_numbers": [],
+        "addresses_question": true
+      },
+      "warnings": []
+    },
+    "retrieved_count": 5,
+    "best_score": 0.6781,
+    "latency_ms": 22
+  },
+  {
+    "session_id": "session_ef5101648f03",
+    "user_query": "What is the exact installation cost of a 10 kW solar system in Kerala?",
+    "search_query": "What is the exact installation cost of a 10 kW solar system in Kerala?",
+    "query_rewrite": "none",
+    "intent": "general_faq",
+    "is_follow_up": false,
+    "current_topic": "solar",
+    "status": "ok",
+    "answer": "At a country level, the average total installed cost of utility-scale solar PV projects has declined by between 66% and 84% in major markets during the period 2010–18 (Figure 11). [1] Germany and France witnessed Figure 11: Total installed cost of utility-scale solar PV, selected countries, 2010–18 United China France Germany India Italy Japan United Kingdom States 6 000 5 000 4 000 3 000 2018 USD/kW 2 000 -74% -66% -77% -80% -69% 1 000 -77% -84% -83% 0 2010 2018 2010 2018 [1] [3.8.2] 3.8 Cost trends PV electricity generation: PV prices have decreased by more than a factor of 10 during the last 30 years; however, the current levelized cost of electricity (LCOE) from solar PV is generally still higher than wholesale market prices for electricity. [4]",
+    "grounded": true,
+    "sources": [
+      {
+        "document_id": "DOC002",
+        "source_file": "irena_future_of_solar_pv_2019.pdf",
+        "title": "Future of Solar Photovoltaic: Deployment, investment, technology, grid integration and socio-economic aspects",
+        "publisher": "IRENA",
+        "page_number": 27,
+        "chunk_ids": [
+          "DOC002_CHUNK_077"
+        ],
+        "passage_numbers": [
+          1
+        ]
+      },
+      {
+        "document_id": "DOC013",
+        "source_file": "ipcc_srren_summary_for_policymakers.pdf",
+        "title": "Renewable Energy Sources and Climate Change Mitigation: Summary for Policymakers and Technical Summary (SRREN)",
+        "publisher": "IPCC",
+        "page_number": 82,
+        "chunk_ids": [
+          "DOC013_CHUNK_319"
+        ],
+        "passage_numbers": [
+          4
+        ]
+      }
+    ],
+    "passages": [
+      {
+        "chunk_id": "DOC002_CHUNK_077",
+        "document_id": "DOC002",
+        "source_file": "irena_future_of_solar_pv_2019.pdf",
+        "title": "Future of Solar Photovoltaic: Deployment, investment, technology, grid integration and socio-economic aspects",
+        "publisher": "IRENA",
+        "topic": "solar",
+        "page_number": 27,
+        "page_end": 28,
+        "score": 0.6382,
+        "text": "of USD 340 to USD 834/kW by 2030 and USD 165 to 481/kW by 2050, compared to the average of USD 1 210/kW in 2018.\n\nTHE EVOLUTION AND FUTURE OF SOLAR PV MARKETS\n\na reduction of 71%, while others have experienced reductions closer to 80%, such as China and Italy (77% and 78% respectively). India was estimated to have the greatest reduction, estimated at 80% (IRENA, 2019e).\n\nAt a country level, the average total installed cost of utility-scale solar PV projects has declined by between 66% and 84% in major markets during the period 2010–18 (Figure 11). Germany and France witnessed\n\nFigure 11: Total installed cost of utility-scale solar PV, selected countries, 2010–18\n\nUnited\n\nChina France Germany India Italy Japan United Kingdom\n\nStates\n\n6 000\n\n5 000\n\n4 000\n\n3 000\n\n2018 USD/kW\n\n2 000\n\n-74%\n\n-66%\n\n-77%\n\n-80% -69%\n\n1 000 -77%\n\n-84% -83%\n\n0\n\n2010\n\n2018 2010\n\n2018",
+        "number": 1
+      },
+      {
+        "chunk_id": "DOC003_CHUNK_016",
+        "document_id": "DOC003",
+        "source_file": "seci_grid_connected_rooftop_faq.pdf",
+        "title": "Frequently Asked Questions for Grid Connected Solar Rooftop Systems",
+        "publisher": "SECI (under MNRE)",
+        "topic": "solar_installation",
+        "page_number": 13,
+        "page_end": 14,
+        "score": 0.6187,
+        "text": "The achievements of JNNSM till date are:\n\n3382.78 MW commissioned\n\nApplication Segment Achievements Grid solar power (large plants, roof top & distribution grid plants)\n\n8.77 million sq. meter\n\nOff-grid solar applications 357.18 MW sanctioned Solar Thermal Collectors (SWHs, solar cooking, solar cooling, Industrial process heat applications, etc.)\n\ninstalled\n\n27. What is the gross potential of solar power in the country?\n\nIndia is endowed with vast solar energy potential. About 5,000 trillion kWh per year energy is incident over India’s land area with most parts receiving 3-5 kWh per sq. m per day. Based upon the availability of land and solar radiation, the potential of solar power in the country has been assessed to be 750 GWp.\n\n28. What is the State-wise total commissioned capacity of Grid Solar Power Projects in the country so far?\n\nThe State-wise commissioned capacity of Grid Solar Power Projects in the country are as under:\n\nCommissioning",
+        "number": 2
+      },
+      {
+        "chunk_id": "DOC004_CHUNK_026",
+        "document_id": "DOC004",
+        "source_file": "mnre_rooftop_solar_consumer_faq.pdf",
+        "title": "FAQ: Grid Connected Solar Rooftop System",
+        "publisher": "MNRE",
+        "topic": "solar_installation",
+        "page_number": 9,
+        "page_end": 10,
+        "score": 0.6075,
+        "text": "is endowed with vast solar energy potential. About 5,000 trillion kWh per year energy is incident over India’s land area with most parts receiving 3-5 kWh per sq. m per day. Based upon the availability of land and solar radiation, the potential of solar power in the country has been assessed to be around 750 GW.\n\n7.2 What is the potential for rooftop solar power in the country? National Institute of Solar Energy (NISE), An Autonomous Institute under the Ministry of New and Renewable Energy has estimated a potential of 43 GW for Grid Connected RTS in the country.\n\n7.3 What targets has the Government kept for installation of Rooftop Solar Plants in the country? Government of India has set the target of installing 40,000 MW of Rooftop Solar (RTS) Power by the year 2022. State-wise tentative targets are available in the website link (State-wise-and-year-wise-target-for-installation-of-40000MWp-GCRT- systems_0.pdf) )\n\nWhat is the",
+        "number": 3
+      },
+      {
+        "chunk_id": "DOC013_CHUNK_319",
+        "document_id": "DOC013",
+        "source_file": "ipcc_srren_summary_for_policymakers.pdf",
+        "title": "Renewable Energy Sources and Climate Change Mitigation: Summary for Policymakers and Technical Summary (SRREN)",
+        "publisher": "IPCC",
+        "topic": "renewable_basics",
+        "page_number": 82,
+        "page_end": 82,
+        "score": 0.5974,
+        "text": "in which solar power collected in space is beamed via microwaves to receiving antennae on the ground, has also been proposed. [3.7.6]\n\nOver the last decade, for each 50% increase in installed capacity of solar water heaters, investment costs have fallen 20% in Europe. According to the IEA, further cost reductions in OECD countries will come from the use of cheaper materials, improved manufacturing processes, mass production, and the direct integration into buildings of collectors as multi-functional building components and modular, easy-to-install systems. Delivered energy costs in OECD countries are anticipated by the IEA to eventually decline by around 70 to 75%. [3.8.2]\n\n3.8 Cost trends\n\nPV electricity generation: PV prices have decreased by more than a factor of 10 during the last 30 years; however, the current levelized cost of electricity (LCOE) from solar PV is generally still higher than wholesale market prices for electricity. In some applications, PV",
+        "number": 4
+      },
+      {
+        "chunk_id": "DOC008_CHUNK_031",
+        "document_id": "DOC008",
+        "source_file": "epa_interconnection_net_metering.pdf",
+        "title": "State Energy and Environment Guide to Action: Interconnection and Net Metering",
+        "publisher": "U.S. EPA",
+        "topic": "grid_net_metering",
+        "page_number": 9,
+        "page_end": 10,
+        "score": 0.5956,
+        "text": "of net metering. In this chapter, the term net metering encompasses both structures, consistent with how some states define it in statute.\n\nMost states have interconnection standards and a net metering policy in place (NRRI 2019). The DER market has grown substantially since the first state net metering policies were established. Solar PV efficiency has increased, and costs for hardware and installation have decreased, improving the overall economics (Kavlak, McNerneya, and Trancik 2018). From 2010 to 2020, solar PV system costs declined 64 percent for residential rooftop and 82 percent for commercial rooftop systems (NREL 2021a). State net metering policies, technical advancements, and declining costs have helped to accelerate the adoption of DERs and the development of utility-scale solar projects.\n\nThe total installed capacity of DER systems enrolled in state net metering programs as of 2020 was at least 28 GW (EIA 2021b). Solar PV accounts for over 90 percent",
+        "number": 5
+      }
+    ],
+    "confidence": null,
+    "retrieval_used": true,
+    "llm_called": true,
+    "model": "extractive-offline",
+    "validation": {
+      "passed": true,
+      "checks": {
+        "non_empty": true,
+        "citations_found": [
+          1,
+          4
+        ],
+        "invalid_citations_removed": [],
+        "sources_mode": "cited",
+        "truncated": false,
+        "fabricated_references": [],
+        "unsupported_numbers": [],
+        "addresses_question": true
+      },
+      "warnings": []
+    },
+    "retrieved_count": 5,
+    "best_score": 0.6382,
+    "latency_ms": 27
+  },
+  {
+    "session_id": "session_ef5101648f03",
+    "user_query": "How does a small wind turbine work?",
+    "search_query": "How does a small wind turbine work?",
+    "query_rewrite": "none",
+    "intent": "explanation",
+    "is_follow_up": false,
+    "current_topic": "wind",
+    "status": "ok",
+    "answer": "[7.2.2] Generating electricity from the wind requires that the kinetic energy of moving air be converted to electrical energy, and the engineering challenge for the wind energy industry is to design cost-effective wind turbines and power plants to perform this conversion. [1] Using wind energy to generate electricity can have environmental benefts because it produces no greenhouse gas emissions or pollutants, and it takes the place of fossil fuels typically used for power. [3] How Small Wind Energy Systems Work The key feature of a small wind energy system is the wind turbine. [3]",
+    "grounded": true,
+    "sources": [
+      {
+        "document_id": "DOC013",
+        "source_file": "ipcc_srren_summary_for_policymakers.pdf",
+        "title": "Renewable Energy Sources and Climate Change Mitigation: Summary for Policymakers and Technical Summary (SRREN)",
+        "publisher": "IPCC",
+        "page_number": 110,
+        "chunk_ids": [
+          "DOC013_CHUNK_459"
+        ],
+        "passage_numbers": [
+          1
+        ]
+      },
+      {
+        "document_id": "DOC012",
+        "source_file": "doe_small_wind_fact_sheet.pdf",
+        "title": "Consumer Guide to Small Wind Energy Systems",
+        "publisher": "U.S. DOE",
+        "page_number": 1,
+        "chunk_ids": [
+          "DOC012_CHUNK_002"
+        ],
+        "passage_numbers": [
+          3
+        ]
+      }
+    ],
+    "passages": [
+      {
+        "chunk_id": "DOC013_CHUNK_459",
+        "document_id": "DOC013",
+        "source_file": "ipcc_srren_summary_for_policymakers.pdf",
+        "title": "Renewable Energy Sources and Climate Change Mitigation: Summary for Policymakers and Technical Summary (SRREN)",
+        "publisher": "IPCC",
+        "topic": "renewable_basics",
+        "page_number": 110,
+        "page_end": 110,
+        "score": 0.6531,
+        "text": "global wind resource map with 5 km x 5 km resolution. [Figure 7.1]\n\nModern, commercial grid-connected wind turbines have evolved from small, simple machines to large, highly sophisticated devices. Scientifi c and engineering expertise and advances, as well as improved computational tools, design standards, manufacturing methods and O&M procedures, have all supported these technology developments. [7.3]\n\ntechnical potential. Recent, detailed regional assessments have generally found the size of the wind resource to be greater than estimated in previous assessments. [7.2.2]\n\nGenerating electricity from the wind requires that the kinetic energy of moving air be converted to electrical energy, and the engineering challenge for the wind energy industry is to design cost-effective wind turbines and power plants to perform this conversion. Though a variety of turbine confi gurations have been investigated, commercially available turbines are primarily horizontal-axis machines with three blades positioned upwind of the tower. In order to reduce the",
+        "number": 1
+      },
+      {
+        "chunk_id": "DOC013_CHUNK_892",
+        "document_id": "DOC013",
+        "source_file": "ipcc_srren_summary_for_policymakers.pdf",
+        "title": "Renewable Energy Sources and Climate Change Mitigation: Summary for Policymakers and Technical Summary (SRREN)",
+        "publisher": "IPCC",
+        "topic": "renewable_basics",
+        "page_number": 188,
+        "page_end": 189,
+        "score": 0.6266,
+        "text": "on 9 May 1992 in New York and signed at the 1992 Earth Summit in Rio de Janeiro by more than 150 countries and the European Economic Community. Its ultimate objective is the “stabilization of greenhouse gas concentrations in the atmosphere\n\nAnnex I Glossary, Acronyms, Chemical Symbols and Prefixes\n\nto vehicle, and end use of fuel in vehicle operations. Although feedstocks for alternative fuels do not necessarily come from a well, the WTW terminology is adopted for transportation fuel analysis.\n\nits support structure for converting the kinetic energy to mechanical shaft energy to generate electricity. A windmill has oblique vanes or sails and the mechanical power obtained is mostly used directly, for example, for water pumping. A wind farm, wind project or wind power plant is a group of wind turbines interconnected to a common utility system through a system of transformers, distribution lines, and (usually) one substation.\n\nWind energy:",
+        "number": 2
+      },
+      {
+        "chunk_id": "DOC012_CHUNK_002",
+        "document_id": "DOC012",
+        "source_file": "doe_small_wind_fact_sheet.pdf",
+        "title": "Consumer Guide to Small Wind Energy Systems",
+        "publisher": "U.S. DOE",
+        "topic": "wind",
+        "page_number": 1,
+        "page_end": 1,
+        "score": 0.6198,
+        "text": "rated in the range of 5 to 15 kW would be required to help power this home.\n\nCONNECTING TO THE GRID\n\nWind is one of the great renewable energy resources on the planet because of its unlimited supply. Using wind energy to generate electricity can have environmental benefts because it produces no greenhouse gas emissions or pollutants, and it takes the place of fossil fuels typically used for power.\n\nHow Small Wind Energy Systems Work\n\nThe key feature of a small wind energy system is the wind turbine. The turbine uses the energy of motion (kinetic energy) from the wind to turn a shaft, thus making mechanical energy. This shaft attaches to a generator. The resulting spin within the generator makes electricity.\n\nAm I a Good Candidate for a Small Wind Energy System?\n\nAll small wind energy systems that are certifed to national codes and standards can be) safely connected",
+        "number": 3
+      },
+      {
+        "chunk_id": "DOC013_CHUNK_494",
+        "document_id": "DOC013",
+        "source_file": "ipcc_srren_summary_for_policymakers.pdf",
+        "title": "Renewable Energy Sources and Climate Change Mitigation: Summary for Policymakers and Technical Summary (SRREN)",
+        "publisher": "IPCC",
+        "topic": "renewable_basics",
+        "page_number": 115,
+        "page_end": 115,
+        "score": 0.5741,
+        "text": "is essentially an extension of the tower, but gravity-based structures have become more common. These approaches, as well as other concepts that are more appropriate for deeper waters, including fl oating platforms, are depicted in Figure TS.7.4. Additionally, offshore turbine size is not restricted in the same way as onshore wind turbines, and the relatively higher cost of offshore foundations provides motivation for larger turbines. [7.7.3]\n\nThough the cost of wind energy has declined signifi cantly since the 1980s, policy measures are currently required to ensure rapid deployment in most regions of the world. In some areas with good wind resources, however, the cost of wind energy is competitive with current energy market prices, even without considering relative environmental impacts. Moreover, continued technology advancements are expected, supporting further cost reduction. [7.8]\n\nWind turbines are designed to withstand a wide range of challenging conditions with minimal attention. Signifi cant effort is",
+        "number": 4
+      },
+      {
+        "chunk_id": "DOC013_CHUNK_490",
+        "document_id": "DOC013",
+        "source_file": "ipcc_srren_summary_for_policymakers.pdf",
+        "title": "Renewable Energy Sources and Climate Change Mitigation: Summary for Policymakers and Technical Summary (SRREN)",
+        "publisher": "IPCC",
+        "topic": "renewable_basics",
+        "page_number": 114,
+        "page_end": 114,
+        "score": 0.5729,
+        "text": "species. The physical structures may, however, create new breeding grounds or shelters and act as artifi cial reefs or fi sh aggregation devices. Additional research is warranted on these impacts and their long-term and population-level consequences, but they do not appear to be disproportionately large compared to onshore wind energy. [7.6.2]\n\nThough onshore wind energy technology is already commercially manufactured and deployed at a large scale, continued incremental advances are expected to yield improved turbine design procedures, more effi cient materials usage, increased reliability and energy capture, reduced O&M costs and longer component lifetimes. In addition, as offshore wind energy gains more attention, new technology challenges arise and more radical technology innovations are possible. Wind power plants and turbines are complex systems that require integrated design approaches to optimize cost and performance. At the plant level, considerations include the selection of a wind turbine for a given wind resource regime;",
+        "number": 5
+      }
+    ],
+    "confidence": null,
+    "retrieval_used": true,
+    "llm_called": true,
+    "model": "extractive-offline",
+    "validation": {
+      "passed": true,
+      "checks": {
+        "non_empty": true,
+        "citations_found": [
+          1,
+          3
+        ],
+        "invalid_citations_removed": [],
+        "sources_mode": "cited",
+        "truncated": false,
+        "fabricated_references": [],
+        "unsupported_numbers": [],
+        "addresses_question": true
+      },
+      "warnings": []
+    },
+    "retrieved_count": 5,
+    "best_score": 0.6531,
+    "latency_ms": 20
+  },
+  {
+    "session_id": "session_ef5101648f03",
+    "user_query": "Compare solar panels and wind turbines for a home.",
+    "search_query": "Compare solar panels and wind turbines for a home.",
+    "query_rewrite": "none",
+    "intent": "comparison",
+    "is_follow_up": false,
+    "current_topic": "solar",
+    "status": "ok",
+    "answer": "If you live on at least one acre of land with an ample wind resource, you can generate your own electricity using a small wind electric system. [1] Small wind systems range in size from 400 W to 100 kW and consist of a wind turbine, tower, wiring, and balance of system components. [1] Solar home systems and local PV-powered community grids can provide electricity to many areas for which connection to a main grid is cost prohibitive. [5]",
+    "grounded": true,
+    "sources": [
+      {
+        "document_id": "DOC015",
+        "source_file": "doe_energy_saver_guide_2022.pdf",
+        "title": "Energy Saver: Tips on Saving Money and Energy in Your Home",
+        "publisher": "U.S. DOE",
+        "page_number": 43,
+        "chunk_ids": [
+          "DOC015_CHUNK_107"
+        ],
+        "passage_numbers": [
+          1
+        ]
+      },
+      {
+        "document_id": "DOC013",
+        "source_file": "ipcc_srren_summary_for_policymakers.pdf",
+        "title": "Renewable Energy Sources and Climate Change Mitigation: Summary for Policymakers and Technical Summary (SRREN)",
+        "publisher": "IPCC",
+        "page_number": 80,
+        "chunk_ids": [
+          "DOC013_CHUNK_310"
+        ],
+        "passage_numbers": [
+          5
+        ]
+      }
+    ],
+    "passages": [
+      {
+        "chunk_id": "DOC015_CHUNK_107",
+        "document_id": "DOC015",
+        "source_file": "doe_energy_saver_guide_2022.pdf",
+        "title": "Energy Saver: Tips on Saving Money and Energy in Your Home",
+        "publisher": "U.S. DOE",
+        "topic": "energy_efficiency",
+        "page_number": 43,
+        "page_end": 44,
+        "score": 0.6443,
+        "text": "See the References section and visit EnergySaver.gov for more resources on installing small solar and wind energy systems.\n\nIf you live on at least one acre of land with an ample wind resource, you can generate your own electricity using a small wind electric system. You can also use a small wind tur bine for pumping water. Small wind systems range in size from 400 W to 100 kW and consist of a wind turbine, tower, wiring, and balance of system components.\n\nRenters and Rental Property Owners\n\nlearn how you can buy clean electric ity or participate in community solar programs.\n\nIf you rent, or if you own a rental unit, you can use many of the tips throughout this guide to save money and energy.\n\nRental Property Owners\n\nRenters\n\nYou can reduce your utility bills and improve the comfort of your home by following the tips in this guide.",
+        "number": 1
+      },
+      {
+        "chunk_id": "DOC001_CHUNK_002",
+        "document_id": "DOC001",
+        "source_file": "doe_consumer_guide_solar_electricity.pdf",
+        "title": "Own Your Power! A Consumer Guide to Solar Electricity for the Home",
+        "publisher": "U.S. DOE",
+        "topic": "solar",
+        "page_number": 2,
+        "page_end": 3,
+        "score": 0.6224,
+        "text": "a system. Homeowners will need to consult with an experienced solar contractor to determine the best system for their climate and home’s energy needs. Some resources for consumers are also provided. DOE does not endorse any products in this guide.\n\nBenefits of Solar Electricity\n\nSolar electricity saves money, adds value to homes, and reduces air pollution.\n\nBenefits of Solar Electricity\n\nSolar homes in California with SunPower Suntiles® integrated into their roofs.\n\nMost solar electric systems last 30 years and pay for themselves in 4 to 5 years after tax credits and rebates. That means homeowners can enjoy\n\nRising energy prices and growing environmental concerns are making solar electric systems more attractive to homeowners. A solar electric system reduces high energy costs and keeps your home up and running during power outages. The advantages to buying a solar electric system include:\n\nfree electricity for years. If you install batteries to back",
+        "number": 2
+      },
+      {
+        "chunk_id": "DOC001_CHUNK_001",
+        "document_id": "DOC001",
+        "source_file": "doe_consumer_guide_solar_electricity.pdf",
+        "title": "Own Your Power! A Consumer Guide to Solar Electricity for the Home",
+        "publisher": "U.S. DOE",
+        "topic": "solar",
+        "page_number": 1,
+        "page_end": 2,
+        "score": 0.6223,
+        "text": "Own Your Power!\n\nA Consumer Guide to Solar Electricity for the Home\n\nContents\n\nBenefits of Solar Electricity 1\n\nSolar Electricity Basics 2\n\nTypes of Solar Panels 2 Types of Solar Electric Systems 3\n\nPower Produced by a Solar Electric System 5\n\nHow To Choose a System 6\n\nRoof Requirements 7 Installation and Maintenance 8\n\nCosts and Financial Incentives 10\n\nPurchasing Considerations 10 Financing 12\n\nAbout this guide: The U. S. Department of Energy (DOE) receives\n\nnumerous inquiries each year from consumers interested in solar electricity. This guide answers their frequently asked questions about benefits, system basics, choosing a system, financial incentives, warranty, and insurance issues. It is not meant to be a technical guide on how to design or install a system. Homeowners will need to consult with an experienced solar contractor to determine the best system for their climate and home’s energy needs. Some resources for consumers are also",
+        "number": 3
+      },
+      {
+        "chunk_id": "DOC001_CHUNK_004",
+        "document_id": "DOC001",
+        "source_file": "doe_consumer_guide_solar_electricity.pdf",
+        "title": "Own Your Power! A Consumer Guide to Solar Electricity for the Home",
+        "publisher": "U.S. DOE",
+        "topic": "solar",
+        "page_number": 3,
+        "page_end": 4,
+        "score": 0.6219,
+        "text": "$20 for every $1 in annual utility bill savings, which means a system almost pays for itself with the appraisal value increase in some cases. See the Costs and Financial Incentives section. Solar power reduces America’s dependence on foreign oil and fossil fuels, making our nation more secure while reducing air pollution and greenhouse gases.\n\ntons in greenhouse gas emissions. The U.S. Environmental Protection Agency estimates the average twoperson home emits approximately 41,500 pounds of greenhouse gases during a year.\n\n*Evidence of Rational Market Valuations for Home Energy Efficiency, The Appraisal Journal, October 1998 and 1999.\n\nSolar Electricity Basics Solar electric panels capture light from the sun and convert it to clean power.\n\nSolar Electricity Basics\n\nThis solar home in Davis, California, uses EnergyTiles® made by BP Solar.\n\nSolar electricity is produced by changing sunlight to power using the photovoltaic (PV) effect. The PV effect causes an electrical current to",
+        "number": 4
+      },
+      {
+        "chunk_id": "DOC013_CHUNK_310",
+        "document_id": "DOC013",
+        "source_file": "ipcc_srren_summary_for_policymakers.pdf",
+        "title": "Renewable Energy Sources and Climate Change Mitigation: Summary for Policymakers and Technical Summary (SRREN)",
+        "publisher": "IPCC",
+        "topic": "renewable_basics",
+        "page_number": 80,
+        "page_end": 80,
+        "score": 0.6097,
+        "text": "improve the microclimate around the buildings; and solar control devices that allow penetration of the lighting, but not the thermal, component of solar energy. For both climates, improved thermal storage is expected to be embedded in building materials. Also anticipated are improved methods for distributing the absorbed solar heat around the building and/ or to the outside air, perhaps using active methods such as fans. Finally, improved design tools are expected to facilitate these various improved methods. [3.7.1]\n\nThe positive benefi ts of solar energy in the developing world provide arguments for its expanded use. About 1.4 billion people do not have access to electricity. Solar home systems and local PV-powered community grids can provide electricity to many areas for which connection to a main grid is cost prohibitive. The impact of electricity and solar energy technologies on the local population is shown through a long list of important benefi",
+        "number": 5
+      }
+    ],
+    "confidence": null,
+    "retrieval_used": true,
+    "llm_called": true,
+    "model": "extractive-offline",
+    "validation": {
+      "passed": true,
+      "checks": {
+        "non_empty": true,
+        "citations_found": [
+          1,
+          5
+        ],
+        "invalid_citations_removed": [],
+        "sources_mode": "cited",
+        "truncated": false,
+        "fabricated_references": [],
+        "unsupported_numbers": [],
+        "addresses_question": true
+      },
+      "warnings": []
+    },
+    "retrieved_count": 5,
+    "best_score": 0.6443,
+    "latency_ms": 18
+  },
+  {
+    "session_id": "session_ef5101648f03",
+    "user_query": "How do I bake sourdough bread?",
+    "search_query": "How do I bake sourdough bread?",
+    "query_rewrite": "none",
+    "intent": "explanation",
+    "is_follow_up": false,
+    "current_topic": "solar",
+    "status": "no_evidence",
+    "answer": "I couldn't find enough information about that in my renewable-energy documents, so I can't give a reliable answer. I can help with solar and wind energy fundamentals — try rephrasing your question or asking about one of those topics.",
+    "grounded": false,
+    "sources": [],
+    "passages": [],
+    "confidence": null,
+    "retrieval_used": true,
+    "llm_called": false,
+    "model": null,
+    "validation": {
+      "passed": true,
+      "checks": {
+        "evidence": "below_threshold"
+      },
+      "warnings": []
+    },
+    "retrieved_count": 5,
+    "best_score": 0.2128,
+    "latency_ms": 17
+  },
+  {
+    "session_id": "session_ef5101648f03",
+    "user_query": "Tell me a joke",
+    "search_query": null,
+    "query_rewrite": null,
+    "intent": "out_of_scope",
+    "is_follow_up": false,
+    "current_topic": null,
+    "status": "out_of_scope",
+    "answer": "I'm the Renewable Energy FAQ Copilot, so I can only help with questions about solar energy, wind energy and related topics such as batteries and energy efficiency. Try asking, for example, \"How do solar panels generate electricity?\"",
+    "grounded": false,
+    "sources": [],
+    "passages": [],
+    "confidence": null,
+    "retrieval_used": false,
+    "llm_called": false,
+    "model": null,
+    "validation": null,
+    "retrieved_count": 0,
+    "best_score": null,
+    "latency_ms": 1
+  },
+  {
+    "session_id": "session_ef5101648f03",
+    "user_query": "",
+    "search_query": null,
+    "query_rewrite": null,
+    "intent": null,
+    "is_follow_up": false,
+    "current_topic": null,
+    "status": "invalid_input",
+    "answer": "Please type a question.",
+    "grounded": false,
+    "sources": [],
+    "passages": [],
+    "confidence": null,
+    "retrieval_used": false,
+    "llm_called": false,
+    "model": null,
+    "validation": null,
+    "retrieved_count": 0,
+    "best_score": null,
+    "latency_ms": 0
+  },
+  {
+    "session_id": "session_d98c88509ee5",
+    "user_query": "Is it better?",
+    "search_query": null,
+    "query_rewrite": null,
+    "intent": "unclear",
+    "is_follow_up": false,
+    "current_topic": null,
+    "status": "needs_clarification",
+    "answer": "Could you tell me a bit more about what you mean? For example, name the technology you are asking about (such as solar panels, wind turbines or home batteries).",
+    "grounded": false,
+    "sources": [],
+    "passages": [],
+    "confidence": null,
+    "retrieval_used": false,
+    "llm_called": false,
+    "model": null,
+    "validation": null,
+    "retrieved_count": 0,
+    "best_score": null,
+    "latency_ms": 0
+  }
+]

@@ -1,0 +1,103 @@
+Renewable Energy FAQ Copilot
+Answer mode: groq / qwen/qwen3.8-27b
+WARNING: LLM call failed (attempt 1/2): RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_REDACTED` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 5077, Requested 2259. Please try again in 2.88s. Need more tokens? Upgrade to Dev Tie
+WARNING: LLM call failed (attempt 1/2): RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_REDACTED` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6942, Requested 2075. Please try again in 17.288571428s. Need more tokens? Upgrade to
+WARNING: LLM call failed (attempt 1/2): RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_REDACTED` service tier `on_demand` on input tokens per minute (ITPM): Limit 7000, Used 6833, Requested 2143. Please try again in 16.937142857s. Need more tokens? Upgrade to
+
+=== Session: session_7e22eb5a81ae ===
+
+You: How do solar panels generate electricity?
+
+Assistant: Solar panels generate electricity through the photovoltaic (PV) effect, which converts sunlight into power [1]. This process involves a thin sheet of semiconductor material, such as silicon, that is divided into two distinct layers: an n-type layer and a p-type layer [2]. When solar photons strike the cell, they create electron-hole pairs that are separated by an internal electric field at the junction between these layers [2]. This separation creates a voltage, with negative charges on one side and positive charges on the other [2].
+
+When the two sides of the illuminated cell are connected to a load, current flows through the circuit, generating electricity [2]. Solar companies combine many individual solar cells to make solar panels, and several panels combined form a solar array [1]. In a home system, an inverter is used to convert the direct current (DC) energy produced by the panels into alternating current (AC) energy, which is the standard form of electricity used in homes [4].
+  [status=ok, intent=explanation, best_score=0.6661, llm_called=True, model=qwen/qwen3.8-27b; 9160 ms]
+  Sources:
+    [1] doe_consumer_guide_solar_electricity.pdf, page 4 — Own Your Power! A Consumer Guide to Solar Electricity for the Home (DOC001_CHUNK_005)
+    [2] ipcc_srren_summary_for_policymakers.pdf, page 76 — Renewable Energy Sources and Climate Change Mitigation: Summary for Policymakers and Technical Summary (SRREN) (DOC013_CHUNK_276)
+    [4] doe_consumer_guide_solar_electricity.pdf, page 5 — Own Your Power! A Consumer Guide to Solar Electricity for the Home (DOC001_CHUNK_009)
+
+You: What about at night?
+
+Assistant: At night, when solar panels are not generating electricity, your home relies on the grid for power [1][5]. However, if you have a solar battery system, excess energy generated during the day is stored in the battery to meet your power usage outside of daylight hours [1][5]. Once the battery is fully charged, any remaining excess energy is exported to the grid [1]. Additionally, some systems may use generators or other backup fuel sources if the stored solar power is not enough to meet household needs [4].
+  [status=ok, intent=follow_up, follow-up, best_score=0.6676, llm_called=True, model=qwen/qwen3.8-27b; 1673 ms]
+  Search query (llm): How do solar panels generate electricity at night?
+  Sources:
+    [1] qld_battery_buyers_guide.pdf, page 10 — Battery Buyers Guide (Version 1.0) (DOC010_CHUNK_022)
+    [4] doe_consumer_guide_solar_electricity.pdf, page 6 — Own Your Power! A Consumer Guide to Solar Electricity for the Home (DOC001_CHUNK_012)
+    [5] qld_battery_buyers_guide.pdf, page 9 — Battery Buyers Guide (Version 1.0) (DOC010_CHUNK_021)
+
+You: How long do they last?
+
+Assistant: Based on the provided passages, solar batteries typically have a lifespan of 4,000 to 6,000 charge/discharge cycles, which equates to approximately 10 to 16 years if used at a rate of one cycle per day [1][2].
+
+To maximize this longevity, it is important to manage usage factors such as the depth of discharge (DoD), as discharging a battery completely can damage it and reduce its lifespan [2]. Additionally, avoiding overuse by fully charging and discharging the battery more than 2–3 times a day helps prevent rapid deterioration [3].
+
+Regarding warranties, it is good practice for an installed system to have a minimum 10-year warranty for the whole system and a minimum seven-year performance warranty under daily cycling operation [4].
+  [status=ok, intent=follow_up, follow-up, best_score=0.6167, llm_called=True, model=qwen/qwen3.8-27b; 1141 ms]
+  Search query (llm): How long do solar batteries last?
+  Sources:
+    [1][2] qld_battery_buyers_guide.pdf, page 15 — Battery Buyers Guide (Version 1.0) (DOC010_CHUNK_037, DOC010_CHUNK_038)
+    [3] qld_battery_buyers_guide.pdf, page 24 — Battery Buyers Guide (Version 1.0) (DOC010_CHUNK_062)
+    [4] qld_battery_buyers_guide.pdf, page 16 — Battery Buyers Guide (Version 1.0) (DOC010_CHUNK_042)
+
+You: What is the exact installation cost of a 10 kW solar system in Kerala?
+
+Assistant: I couldn't find enough information about that in my renewable-energy documents, so I can't give a reliable answer. I can help with solar and wind energy fundamentals — try rephrasing your question or asking about one of those topics.
+  [status=no_evidence, intent=general_faq, best_score=0.6382, llm_called=True, model=qwen/qwen3.8-27b; 3376 ms]
+
+You: How does a small wind turbine work?
+
+Assistant: A small wind turbine works by converting the kinetic energy of moving air into electricity. The turbine uses the energy of motion from the wind to turn a shaft, creating mechanical energy [3]. This shaft is attached to a generator, and the resulting spin within the generator produces electricity [3]. Commercially available turbines are primarily horizontal-axis machines with three blades positioned upwind of the tower, which support the conversion of kinetic energy to mechanical shaft energy [1][2].
+  [status=ok, intent=explanation, best_score=0.6531, llm_called=True, model=qwen/qwen3.8-27b; 18715 ms]
+  Sources:
+    [1] ipcc_srren_summary_for_policymakers.pdf, page 110 — Renewable Energy Sources and Climate Change Mitigation: Summary for Policymakers and Technical Summary (SRREN) (DOC013_CHUNK_459)
+    [2] ipcc_srren_summary_for_policymakers.pdf, page 188 — Renewable Energy Sources and Climate Change Mitigation: Summary for Policymakers and Technical Summary (SRREN) (DOC013_CHUNK_892)
+    [3] doe_small_wind_fact_sheet.pdf, page 1 — Consumer Guide to Small Wind Energy Systems (DOC012_CHUNK_002)
+
+You: Compare solar panels and wind turbines for a home.
+
+Assistant: Based on the provided passages, here is a comparison of solar panels and wind turbines for a home:
+
+**Solar Panels**
+* **Function:** Solar panels capture sunlight and convert it to electricity using the photovoltaic (PV) effect [4].
+* **Lifespan and Cost:** Most solar electric systems last 30 years and typically pay for themselves in 4 to 5 years after tax credits and rebates [2].
+* **Benefits:** They save money, add value to homes, reduce air pollution, and keep homes running during power outages if batteries are installed [2].
+* **Requirements:** Homeowners should consult an experienced solar contractor to determine the best system for their specific climate and energy needs [2][3].
+
+**Wind Turbines**
+* **Function:** Small wind systems generate electricity and can also be used for pumping water [1].
+* **Size and Components:** They range in size from 400 W to 100 kW and consist of a turbine, tower, wiring, and balance of system components [1].
+* **Requirements:** To generate your own electricity, you generally need to live on at least one acre of land with an ample wind resource [1].
+
+**Note:** The provided passages do not contain information comparing the specific efficiency, noise levels, or visual impact of these two technologies, nor do they provide installation costs for either.
+  [status=ok, intent=comparison, best_score=0.6443, llm_called=True, model=qwen/qwen3.8-27b; 18050 ms]
+  Sources:
+    [1] doe_energy_saver_guide_2022.pdf, page 43 — Energy Saver: Tips on Saving Money and Energy in Your Home (DOC015_CHUNK_107)
+    [2] doe_consumer_guide_solar_electricity.pdf, page 2 — Own Your Power! A Consumer Guide to Solar Electricity for the Home (DOC001_CHUNK_002)
+    [3] doe_consumer_guide_solar_electricity.pdf, page 1 — Own Your Power! A Consumer Guide to Solar Electricity for the Home (DOC001_CHUNK_001)
+    [4] doe_consumer_guide_solar_electricity.pdf, page 3 — Own Your Power! A Consumer Guide to Solar Electricity for the Home (DOC001_CHUNK_004)
+
+You: How do I bake sourdough bread?
+
+Assistant: I couldn't find enough information about that in my renewable-energy documents, so I can't give a reliable answer. I can help with solar and wind energy fundamentals — try rephrasing your question or asking about one of those topics.
+  [status=no_evidence, intent=explanation, best_score=0.2128, llm_called=False; 16 ms]
+
+You: Tell me a joke
+
+Assistant: I'm the Renewable Energy FAQ Copilot, so I can only help with questions about solar energy, wind energy and related topics such as batteries and energy efficiency. Try asking, for example, "How do solar panels generate electricity?"
+  [status=out_of_scope, intent=out_of_scope; 1 ms]
+
+You:    
+
+Assistant: Please type a question.
+  [status=invalid_input, intent=None; 0 ms]
+
+=== Session: session_399a1dde3a78 ===
+
+You: Is it better?
+
+Assistant: Could you tell me a bit more about what you mean? For example, name the technology you are asking about (such as solar panels, wind turbines or home batteries).
+  [status=needs_clarification, intent=unclear; 1 ms]
+
+Saved 10 responses to docs/testing/evidence/conversation_demo_groq_responses.json

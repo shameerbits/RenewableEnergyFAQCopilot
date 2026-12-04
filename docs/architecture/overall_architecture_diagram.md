@@ -13,9 +13,9 @@ flowchart TD
         IN["Step 1: Input Processor<br/>trim, clean, length check"]
         D1{"Input valid?"}
         MEMR["Step 2: Memory Manager<br/>get last 5 Q&A pairs"]
-        RQ["Step 3: Build retrieval query<br/>last 2 questions + current question"]
-        RET["Step 4: Retriever - L6<br/>top-k = 4, cosine similarity"]
-        D2{"Any passage with<br/>similarity >= 0.35?"}
+        RQ["Step 3: Build retrieval query<br/>follow-up: LLM rewrite to standalone question"]
+        RET["Step 4: Retriever - L6<br/>top-k = 5, cosine similarity"]
+        D2{"Any passage with<br/>similarity >= 0.45?"}
         PB["Step 5: Prompt Builder - L7-L8<br/>rules + history + numbered passages"]
         LLM["Step 6: LLM Client - L7-L8<br/>Groq API, 30 s timeout, 1 retry"]
         D3{"LLM call<br/>succeeded?"}
@@ -36,7 +36,7 @@ flowchart TD
     D1 -->|"Yes"| MEMR
     STATE ==>|"READ history"| MEMR
     MEMR --> RQ --> RET
-    RET <-->|"query vector / top-4 chunks + metadata"| KB
+    RET <-->|"query vector / top-5 chunks + metadata"| KB
     RET --> D2
     RET -->|"Retrieval error"| ERR
     D2 -->|"No"| NOEV
@@ -79,7 +79,7 @@ flowchart TD
 **Decision points:**
 
 1. **Input valid?** Empty input or input over 500 characters is rejected before any other processing.
-2. **Any passage with similarity ≥ 0.35?** If no passage is relevant enough, the fixed "not enough information" reply is returned without calling the LLM (use case UC5).
+2. **Any passage with similarity ≥ 0.45?** If no passage is relevant enough, the fixed "not enough information" reply is returned without calling the LLM (use case UC5).
 3. **LLM call succeeded?** Timeouts, rate limits and server errors are retried once, then a fallback message is returned.
 4. **Answer valid?** An empty answer becomes a fallback message. If the model replies `INSUFFICIENT_EVIDENCE`, the fixed "not enough information" reply is used.
 
