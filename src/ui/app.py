@@ -14,7 +14,7 @@ st.set_page_config(
 # Initialize the conversation backend only once.
 @st.cache_resource
 def load_orchestrator():
-    orchestrator, generator = build_orchestrator(offline=True)
+    orchestrator, generator = build_orchestrator(offline=False)
     return orchestrator
 
 
@@ -107,6 +107,7 @@ if user_prompt:
                     st.session_state.session_id,
                     user_prompt
                 )
+
 
                 answer = response.get("answer") or "I couldn't generate an answer."
                 sources = response.get("sources", [])
