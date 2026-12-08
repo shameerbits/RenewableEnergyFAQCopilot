@@ -4,4 +4,4 @@ Microsoft Stream video demonstration:
 https://wilpbitspilaniacin0-my.sharepoint.com/:v:/g/personal/2025aa05365_wilp_bits-pilani_ac_in/IQDwuSBaP6DSS6QdJvIOzFrHAb1gHsUORcbo-QqhDpeR6yY?e=QUl4wn&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D
 
 Repository: https://github.com/shameerbits/RenewableEnergyFAQCopilot (tag: assignment-1)
-Access: BITS Pilani WILP institutional login.
+
