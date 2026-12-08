@@ -4,7 +4,7 @@ Renewable Energy FAQ Copilot, Conversational AI Assignment 1, Phase I.
 
 - Repository: https://github.com/shameerbits/RenewableEnergyFAQCopilot (tag `assignment-1`)
 - Video: Microsoft Stream link in [STREAM_LINK.txt](STREAM_LINK.txt)
-- Group coordinator: Mohamed Shameer P M (2025AA05365)
+
 
 ## Contribution matrix
 
@@ -15,7 +15,7 @@ Renewable Energy FAQ Copilot, Conversational AI Assignment 1, Phase I.
 | 3 | Sreekesh M | 2025AB05085 | Embeddings and vector index (Task 5); semantic retrieval (Task 6) | `src/retrieval/embedding_service.py` (`EmbeddingService`), `vector_store.py` (`VectorStore.upsert`, `VectorStore.query`), `index_builder.py` (`validate_record`, `build_index`), `retriever.py` (`Retriever.search`), `retrieval_demo.py` | `356ebf8`, `1ada105`; merged PRs #1–#7 | [08:20–10:55] | Malformed or duplicate chunk records are reported instead of being indexed without notice. ChromaDB cosine distance is converted to a similarity score that the evidence check can use. |
 | 4 | Krishnakumar P V | 2025AA05270 | Streamlit UI and end-to-end integration (Task 9) | `src/ui/app.py` (`load_orchestrator` cached with `st.cache_resource`, session ID in `st.session_state`, chat rendering, sources and retrieved-passages panel, welcome screen, New Conversation control) | `9271767`, `2014fa6`, `5c07f1a` | [16:50–26:00] | Streamlit re-runs the whole script on every interaction. The orchestrator and models are loaded once with `st.cache_resource`, and the session is kept in `st.session_state`, so the conversation and its context survive each re-run. |
 
-Fill in the video timestamps from the final recording before submitting. They must match the report's contribution matrix.
+
 
 ## Cross-module review
 
